@@ -1,40 +1,177 @@
-# AniVN – React
+# AniVN
 
-## Kurulum
+[Türkçe](#türkçe) · [English](#english)
+
+---
+
+## Türkçe
+
+**AniVN**, anime ve visual novel (VN) severler için geliştirilmiş bir liste, puanlama ve sosyal ağ uygulamasıdır. Kullanıcılar eser ekler, 10 üzerinden puanlar, inceleme yazar, gönderi paylaşır, birbirini takip eder ve ortak zevklere göre yeni eser ve kişi önerileri alır.
+
+Bu proje, yazılım mühendisliği öğrenimim sırasında **uçtan uca** (arayüz, veritabanı, yetkilendirme, moderasyon, otomatik bakım işleri) bir ürün geliştirme denemesidir.
+
+> **Durum:** Portfolyo projesidir, canlı yayında değildir. Yasal metinler taslaktır.
+
+<!--
+Ekran görüntüleri: docs/screenshots/ klasörüne koyup buraya ekle. Örnek:
+![Keşfet](docs/screenshots/kesfet.png)
+![Listem](docs/screenshots/listem.png)
+![Profil](docs/screenshots/profil.png)
+![Moderasyon paneli](docs/screenshots/moderasyon.png)
+-->
+
+### Özellikler
+
+- **Eser kataloğu:** yaklaşık 68 bin visual novel (VNDB) ve 35 bin anime kaydı; ad, orijinal ad ve diğer adlarla arama.
+- **Listem:** 10 yıldızlı puanlama, öne çıkarma, tarihler, spoiler'a karşı karartılı incelemeler.
+- **Keşfet akışı:** gönderiler (en fazla 1 görsel, isteğe bağlı eser etiketi) ve incelemeler; esere göre filtreleme.
+- **Sosyal özellikler:** takip, takipçi listeleri, beğeni, yorum, bildirimler, ilişki türleri (Arkadaş / Sırdaş).
+- **Mesajlaşma:** mesaj isteği akışı (kabul edilene kadar yazılamaz), okunmamış sayacı, sohbet silme.
+- **Öneriler:** ortak sevilen eserlere göre eser ve kişi önerileri; hesaplama sunucuda yapılır.
+- **Güvenlik ve moderasyon:** şikayet, karşılıklı engelleme, moderatör paneli, süreli/kalıcı yazma yasağı, işlem kaydı.
+- **Hesap yönetimi:** e-posta doğrulama, e-posta ya da nick ile giriş, şifre yenileme, 7 günlük bekleme süreli hesap silme.
+- **Yaş kuralları:** doğum tarihiyle kayıt, yetişkin içeriğin yetişkin olmayanlara veritabanı düzeyinde gizlenmesi.
+
+### Teknolojiler
+
+| Katman | Kullanılanlar |
+|---|---|
+| Arayüz | React, TypeScript, Vite |
+| Veritabanı ve yetkilendirme | Supabase (PostgreSQL, Auth), Row Level Security |
+| Sunucu tarafı mantık | PostgreSQL fonksiyonları ve tetikleyicileri, Supabase Edge Functions (Deno) |
+| Zamanlanmış işler | `pg_cron`, `pg_net` |
+| Dosya depolama | Supabase Storage |
+| E-posta | Brevo SMTP |
+| Veri hazırlama | Python betikleri (katalog verisini CSV'ye çevirme) |
+
+### Teknik olarak öne çıkanlar
+
+- **Kurallar sunucuda uygulanır, arayüz sadece gösterir.** Yaş sınırı, engelleme, yasak, mesaj isteği ve moderatör yetkisi Row Level Security politikaları, tetikleyiciler ve `security definer` fonksiyonlarla veritabanında zorlanır. İstemci kontrolü atlanırsa da kural bozulmaz.
+- **37 migration, tekrar çalıştırılabilir.** `supabase/migrations` altındaki SQL dosyaları sırayla uygulanır; `if not exists` / `create or replace` kalıbıyla yazılmıştır ve her biri başında ne yaptığını açıklar.
+- **Bildirimler uygulamada değil veritabanında üretilir.** Takip, beğeni ve yorum tetikleyicileri bildirimi yazar, geri alınınca siler. Kullanıcı başına en yeni 30 bildirim tutulur.
+- **Görseller tarayıcıda küçültülür.** Profil fotoğrafı kare kırpılıp WebP'ye çevrilir, gönderi görseli iki boyutta (önizleme ve büyük) üretilir; EXIF gibi gizli bilgiler yeniden kodlamayla silinir. Sınırlar sunucuda da zorlanır (boyut, tür, kendi klasörüne yazma).
+- **Otomatik bakım işleri.** `pg_cron` ile eski mesajlar, cevapsız mesaj istekleri, doğrulanmamış kayıtlar, süresi dolan hesap silme istekleri ve sahipsiz dosyalar temizlenir. Dosya silme SQL ile değil Storage API'si üzerinden bir Edge Function ile yapılır ve toplu silmede emniyet sınırı vardır.
+- **Katman ayrımı.** Saf kurallar (`domain/`) React'ten bağımsızdır; Supabase erişimi `lib/` ve `features/*/` servislerindedir. Depolama sağlayıcısı ya da yenileme yöntemi (polling / realtime) birkaç dosyada değiştirilebilir.
+- **Gizli bilgiler repoda yoktur.** Sadece herkese açık (publishable) anahtar istemcide kullanılır; gizli değerler Supabase panelinde tutulur.
+
+### Klasör yapısı
+
 ```
-npm create vite@latest anivn-react -- --template react-ts   (ilk kez)
-cd anivn-react
-npm install
-npm install @supabase/supabase-js
+src/
+  domain/        Saf kurallar ve tipler (React yok)
+  state/         Uygulama genelinde paylaşılan durum
+  lib/           Supabase bağlantısı ve küçük yardımcılar
+  components/    Ortak arayüz parçaları
+  features/      Özellik bazlı ekranlar, servisler ve parçalar
+                 (auth, profile, library, posts, reviews, messages, moderation, ...)
+  styles/        Renkler ve stil dosyaları
+supabase/
+  migrations/    001–037 SQL dosyaları
+  functions/     Edge Function'lar (nick ile giriş, sahipsiz dosya temizliği)
+scripts/         Katalog verisini CSV'ye çeviren ve içe aktaran betikler
+docs/            Ayrıntılı geliştirme notları
 ```
-1. `src` klasörünün içindeki `App.css`, `index.css` ve `assets` klasörünü sil (`vite-env.d.ts` kalsın).
-2. Bu paketteki `src` içeriğini projenin `src` klasörüne kopyala (üzerine yaz).
-3. `.env.example` dosyasını proje köküne `.env.local` adıyla kopyala ve değerleri doldur.
-4. `npm run dev` (`.env.local` değişince sunucuyu yeniden başlat).
 
-## Supabase tarafı
-- `supabase/migrations/` altındaki `001` - `008` dosyaları sırayla SQL Editor'da çalıştırılmış olmalı.
-- `002_works.sql` tablosuna VNDB verisi `scripts/vndb_to_csv.py` ile üretilen CSV'den yüklenir (kaynak: VNDB, ODbL lisansı; uygulamada atıf gösterilmelidir).
-- Authentication → URL Configuration: Site URL `http://localhost:5173`.
-- Geliştirirken e-posta doğrulamasını kapatmak denemeyi hızlandırır; yayından önce aç.
+### Kurulum
 
-## Veri nerede?
-- Veritabanında: hesap, nick, kullanıcı adı, biyografi, profil görseli bağlantısı, eser kataloğu (VN), listem (puan, öne çıkarma, inceleme, tarihler), inceleme beğeni ve yorumları.
-- Veritabanında: gönderiler (şimdilik sadece metin) ve gönderi beğeni/yorumları. Tarayıcıda artık veri tutulmuyor.
-- Gönderiler, listeler ve incelemeler giriş yapan herkese açık (gizli profil seçeneği ileride). 18 yaş altına, tüm sürümleri +18 olan eserler görünmez.
-- Takip (`follows`): anında takip, takip/takipçi listeleri ve başkalarının profil sayfaları var. Kullanıcılar Keşfet'teki arama kutusundan nick ile bulunur.
+Kendi bilgisayarında çalıştırmak için bir Supabase projesine ihtiyacın var.
 
-## Mesajlaşma
-- İlk mesaj bir mesaj isteğidir; karşı taraf kabul edene kadar iki taraf da yeni mesaj yazamaz. Mesaj en fazla 500 karakter, link yasak.
-- Sohbeti silmek sadece silenin tarafındadır. Mesaj isteğini reddetmek de aynı işlemdir (istek senin tarafında silinir).
-- Şimdilik herkes herkese mesaj isteği gönderebilir. Yaş grubu ya da engelleme kuralı eklenecekse sadece `008_mesajlasma.sql` içindeki `can_send_message_request()` fonksiyonu değişir.
-- Mesajlar anlık değil, kısa aralıkla yenilenir: açık sohbet 10 sn, mesaj kutusu 15 sn, alt menüdeki okunmamış rozeti 30 sn. Sekme arka plandayken yenilenmez. Anlık (realtime) mesajlaşmaya geçilirse sadece `features/messages/use*.ts` dosyaları ve `lib/usePolling.ts` değişir.
-- Şikayet ve engelleme (7. yama) gelene kadar uygulamayı gerçek kullanıcılara açma.
+1. Bağımlılıkları kur: `npm install`
+2. `.env.example` dosyasını `.env.local` adıyla kopyala, Supabase proje adresini ve publishable anahtarı yaz.
+3. `supabase/migrations` altındaki dosyaları numara sırasıyla SQL Editor'da çalıştır. `032` dosyasındaki `PROJE_KODU` ve `GIZLI_KOD` yer tutucularını kendi değerlerinle değiştir (bu değerleri repoya yükleme).
+4. Katalog verisi repoda yoktur. `scripts/` altındaki betiklerle VNDB ve anime-offline-database kaynaklarından CSV üretip `works` tablosuna aktarabilirsin.
+5. Geliştirme sunucusu: `npm run dev`. Kontrol: `npm run build`, `npm run lint`.
 
-## Klasörler
-- `domain/` Saf kurallar ve tipler (React yok)
-- `state/` Uygulama genelinde paylaşılan durum (profil)
-- `lib/` Supabase bağlantısı ve küçük yardımcılar
-- `components/` Ortak parçalar
-- `features/<özellik>/` Bir özelliğe ait ekranlar, servisler ve parçalar (auth, profile, library, posts, reviews, reactions, feed…)
-- `styles/` Renkler ve stil dosyaları
+Ayrıntılı kurulum ve kural notları için `docs/gelistirme-notlari.md` dosyasına bak.
+
+### Veri kaynakları ve atıflar
+
+- **Visual novel verisi:** [VNDB](https://vndb.org), ODbL v1.0 lisansı.
+- **Anime verisi:** [anime-offline-database](https://github.com/manami-project/anime-offline-database), ODbL v1.0 ve DbCL v1.0.
+- Kapak görselleri üçüncü tarafların sunucularından yüklenir ve ilgili hak sahiplerine aittir; bu repoda dağıtılmaz.
+
+---
+
+## English
+
+**AniVN** is a list-keeping, rating and social network app for anime and visual novel (VN) fans. Users add titles to their list, rate them out of 10, write reviews, post updates, follow each other and get title and people recommendations based on shared taste.
+
+I built it as an **end-to-end** product exercise during my software engineering studies: UI, database, authorization, moderation and automated maintenance jobs.
+
+> **Status:** A portfolio project. It is not publicly deployed, and the legal texts are drafts.
+
+<!--
+Screenshots: put them in docs/screenshots/ and add them here. Example:
+![Discover](docs/screenshots/kesfet.png)
+![My list](docs/screenshots/listem.png)
+-->
+
+### Features
+
+- **Title catalog:** about 68k visual novels (VNDB) and 35k anime entries; search by title, original title and alternative titles.
+- **My list:** 10-star ratings, favorites, dates, and spoiler-blurred reviews.
+- **Discover feed:** posts (up to one image, optional title tag) and reviews, filterable by title.
+- **Social features:** follows, follower lists, likes, comments, notifications and relationship types (Friend / Confidant).
+- **Messaging:** a message-request flow (no replies until accepted), unread counters and chat deletion.
+- **Recommendations:** title and people suggestions based on shared favorites, computed on the server.
+- **Safety and moderation:** reports, mutual blocking, a moderator panel, timed or permanent write bans and an action log.
+- **Account management:** email verification, login with email or nickname, password reset, and account deletion with a 7-day grace period.
+- **Age rules:** sign-up with date of birth, and adult content hidden from non-adults at the database level.
+
+### Tech stack
+
+| Layer | Used |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Database and auth | Supabase (PostgreSQL, Auth), Row Level Security |
+| Server-side logic | PostgreSQL functions and triggers, Supabase Edge Functions (Deno) |
+| Scheduled jobs | `pg_cron`, `pg_net` |
+| File storage | Supabase Storage |
+| Email | Brevo SMTP |
+| Data preparation | Python scripts (converting catalog data to CSV) |
+
+### Technical highlights
+
+- **Rules are enforced on the server; the UI only displays them.** Age limits, blocking, bans, message requests and moderator permissions are enforced in the database through Row Level Security policies, triggers and `security definer` functions, so bypassing client checks does not break them.
+- **37 re-runnable migrations.** The SQL files in `supabase/migrations` are applied in order, written with `if not exists` / `create or replace`, and each starts with a comment explaining what it does.
+- **Notifications are produced by the database, not the app.** Follow, like and comment triggers create them and remove them when the action is undone. Each user keeps the latest 30.
+- **Images are resized in the browser.** Profile photos are cropped square and converted to WebP; post images are produced in two sizes (preview and full). Re-encoding strips hidden data such as EXIF. Limits are also enforced on the server (size, type, writing only to your own folder).
+- **Automated maintenance.** `pg_cron` cleans up old messages, unanswered message requests, unverified sign-ups, expired deletion requests and orphaned files. File deletion goes through the Storage API in an Edge Function rather than SQL, with a safety cap on bulk deletes.
+- **Layered structure.** Pure rules (`domain/`) are independent of React; Supabase access lives in `lib/` and the `features/*/` services. The storage provider or refresh strategy (polling vs. realtime) can be swapped by changing a few files.
+- **No secrets in the repo.** Only the public (publishable) key is used in the client; secret values live in the Supabase dashboard.
+
+### Project structure
+
+```
+src/
+  domain/        Pure rules and types (no React)
+  state/         App-wide shared state
+  lib/           Supabase client and small helpers
+  components/    Shared UI pieces
+  features/      Per-feature screens, services and parts
+                 (auth, profile, library, posts, reviews, messages, moderation, ...)
+  styles/        Colors and stylesheets
+supabase/
+  migrations/    SQL files 001–037
+  functions/     Edge Functions (nickname login, orphan file cleanup)
+scripts/         Scripts that convert and import catalog data
+docs/            Detailed development notes
+```
+
+### Getting started
+
+You need your own Supabase project to run this locally.
+
+1. Install dependencies: `npm install`
+2. Copy `.env.example` to `.env.local` and fill in your Supabase project URL and publishable key.
+3. Run the files in `supabase/migrations` in numeric order in the SQL Editor. In `032`, replace the `PROJE_KODU` and `GIZLI_KOD` placeholders with your own values (do not commit them).
+4. The catalog data is not in this repo. Use the scripts in `scripts/` to build CSVs from VNDB and anime-offline-database and import them into the `works` table.
+5. Dev server: `npm run dev`. Checks: `npm run build`, `npm run lint`.
+
+For detailed setup and rule notes (in Turkish), see `docs/gelistirme-notlari.md`.
+
+### Data sources and attribution
+
+- **Visual novel data:** [VNDB](https://vndb.org), licensed under ODbL v1.0.
+- **Anime data:** [anime-offline-database](https://github.com/manami-project/anime-offline-database), ODbL v1.0 and DbCL v1.0.
+- Cover images are loaded from third-party servers, belong to their respective rights holders, and are not distributed in this repo.
