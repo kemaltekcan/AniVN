@@ -1,0 +1,27 @@
+/* Ekrana özel stiller */
+
+/* Listem */
+.date-fields { display: flex; gap: 8px; margin: 4px 0 8px; }
+.date-fields select { flex: 1; min-width: 0; margin: 0; }
+.type-tabs { display: flex; gap: 8px; margin: 12px 0; }
+.type-tabs button { flex: 1; padding: 12px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-weight: 700; }
+.type-tabs button[aria-pressed="true"] { background: var(--selected-bg); color: var(--selected-text); border-color: var(--selected-text); }
+
+/* Katalog sonuçları: yaklaşık 5 satır görünür, kalanı kaydırılır (en fazla 15 sonuç gelir) */
+.search-results { max-height: min(52vh, 380px); overflow-y: auto; overscroll-behavior: contain; margin-top: 4px; padding-right: 2px; }
+.search-result { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); text-align: left; }
+
+
+.entry__dates { margin: 6px 0 0; }
+.date-row { display: flex; gap: 10px; align-items: flex-start; }
+.date-row > div { flex: 1; }
+.checkbox-label { display: flex; align-items: center; gap: 8px; }
+
+/* Profil */
+.link-button { padding: 0; border: 0; background: none; color: var(--accent); }
+.screen-header { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 12px; }
+.screen-header__spacer { width: 36px; }
+
+.gender-symbol { font-size: 1.6rem; line-height: 1; }
+.type-tabs .gender-button--male[aria-pressed="true"] { background: var(--male-bg); color: var(--male-text); border-color: var(--male-border); }
+.type-tabs .gender-button--female[aria-pressed="true"] { background: var(--female-bg); color: var(--female-text); border-color: var(--female-border); }

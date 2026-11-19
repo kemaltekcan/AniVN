@@ -1,0 +1,20 @@
+/* Bildirimler */
+
+.bell-button { position: relative; }
+.bell-button__badge { position: absolute; top: -4px; right: -2px; }
+
+.notification-row {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 10px 8px;
+  border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.notification-row--unread { background: var(--card); box-shadow: inset 3px 0 0 var(--accent); }
+.notification-row__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.notification-row__detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Menüdeki veri kaynağı atfı */
+
+/* Yasal bilgiler penceresi */
+.legal { max-height: 65vh; overflow-y: auto; overscroll-behavior: contain; }
+.legal details { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.legal summary { font-weight: 700; cursor: pointer; }
+.legal p { margin: 8px 0; font-size: 0.85rem; overflow-wrap: anywhere; }

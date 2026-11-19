@@ -1,0 +1,81 @@
+/* Birden fazla ekranda kullanılan parçalar */
+
+.btn {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  font-weight: 700;
+}
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn--blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn--danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn--success { background: var(--success); border-color: var(--success); color: #fff; }
+.btn--gray { padding: 6px 14px; border-color: var(--gray-border); background: var(--gray-bg); color: var(--text); }
+.btn--wide { width: 100%; margin-top: 10px; padding: 14px; font-size: 1.05rem; }
+.btn--small { margin-top: 8px; padding: 3px 10px; font-size: 0.8rem; }
+.btn--on { border-color: var(--accent); color: var(--accent); }
+
+.icon-button { border: 0; background: none; color: var(--muted); padding: 4px 8px; }
+.round-button {
+  width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: #e5e5ea; color: #231f3a; font-size: 1.25rem; line-height: 1;
+}
+
+.work-cover {
+  display: grid; place-items: center; flex: none;
+  width: 40px; height: 52px; border-radius: 6px;
+  color: #fff; font-size: 0.8rem; font-weight: 900;
+}
+
+.work-cover--image { display: block; object-fit: cover; background: var(--line); }
+
+.stars { color: var(--star); letter-spacing: 1px; }
+.star-input { display: flex; }
+.star-input__cell { flex: 1; text-align: center; }
+.star-input__cell button { width: 100%; border: 0; background: none; color: var(--star); font-size: 1.6rem; padding: 0 2px; }
+.star-input__cell span { display: block; height: 16px; font-size: 0.72rem; color: var(--muted); }
+
+.spoiler {
+  position: relative; display: block; width: 100%; min-height: 40px; margin-top: 8px; padding: 8px;
+  border: 0; border-radius: 8px; background: var(--text); color: transparent;
+  text-align: left; overflow-wrap: anywhere; user-select: none;
+  display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden;
+}
+.spoiler::after {
+  content: "Spoiler içerebilir · görmek için dokun";
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--bg); font-size: 0.8rem; font-weight: 700; text-align: center;
+}
+.review-text { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.overlay {
+  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
+  padding: 16px; background: rgba(20, 16, 40, 0.55);
+}
+.dialog { width: 100%; max-width: 340px; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.dialog__message { margin: 0 0 8px; font-weight: 700; }
+.dialog__detail { margin-bottom: 14px; }
+.dialog__actions { display: flex; gap: 8px; margin-top: 14px; }
+.dialog__actions .btn { flex: 1; }
+
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%; z-index: 5; transform: translateX(-50%);
+  display: flex; width: 100%; max-width: var(--app-width);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: var(--nav-bg); border-top: 1px solid var(--line);
+}
+.bottom-nav button { position: relative; flex: 1; padding: 10px 4px; border: 0; border-radius: 10px; background: none; color: var(--muted); }
+.bottom-nav button[aria-current="page"] { background: var(--bg); color: var(--accent); }
+.bottom-nav .bottom-nav__globe {
+  flex: none; display: grid; place-items: center; width: 52px; height: 52px; margin: 0 4px; padding: 0;
+  border-radius: 50%; background: var(--accent); color: var(--on-accent);
+  transform: translateY(-12px); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* Okunmamış sayısı rozeti: mesaj satırı, alt menü ve bildirim çanında ortak */
+.unread-badge {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px;
+  border-radius: 99px; background: var(--accent); color: var(--on-accent); font-size: 0.72rem; font-weight: 900;
+}
+.bottom-nav__badge { position: absolute; top: 2px; right: 6px; }

@@ -1,0 +1,48 @@
+/* Profil ekranı: başlık, istatistik kutuları, sekmeler ve paneller */
+
+.profile-header { position: relative; display: flex; align-items: flex-start; gap: 16px; margin: 8px 0 12px; padding-right: 48px; }
+.profile-header__avatar { width: 104px; height: 104px; font-size: 2.6rem; }
+.profile-header__info { flex: 1; min-width: 0; }
+.profile-header__info h1 { margin: 0; overflow-wrap: anywhere; }
+.profile-header__actions { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.round-button--light { background: var(--card); border: 1px solid var(--line); color: var(--text); }
+
+.stat-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.stat-boxes__item { padding: 11px 2px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); text-align: center; font-size: 0.76rem; font-weight: 700; }
+.stat-boxes strong { display: block; font-size: 1.2rem; }
+.stat-boxes__action { grid-column: 3; }
+.relation-button { position: relative; width: 100%; padding: 9px 4px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font-size: 0.8rem; font-weight: 700; line-height: 1.2; }
+.relation-button:disabled { opacity: 0.6; }
+.relation-button__badge { position: absolute; top: -8px; right: -6px; background: var(--danger); color: #fff; }
+
+.profile-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0; }
+.profile-tabs button { padding: 10px 2px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--muted); font-size: 0.7rem; font-weight: 700; text-align: center; }
+.profile-tabs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.profile-tabs strong { display: block; font-size: 1.15rem; color: var(--text); }
+
+.composer__actions { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+
+.post__text { margin: 0 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.work-summary { display: flex; flex: 1; gap: 10px; min-width: 0; }
+.work-summary__text { flex: 1; min-width: 0; }
+.panel-row { display: flex; align-items: flex-start; gap: 10px; }
+
+.dialog__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+
+/* İlişkiler: kutular ve istekler */
+.relationship-card { display: flex; align-items: center; gap: 8px; margin: 8px 0; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.relationship-card__main { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.relationship-card__text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.presence { font-size: 0.75rem; color: var(--muted); }
+.presence--online { color: var(--success); font-weight: 700; }
+.presence--online::before { content: "● "; }
+.offer-row { padding: 10px 0; border-top: 1px solid var(--line); }
+.offer-row__who { display: flex; align-items: center; gap: 10px; }
+.offer-row__actions { display: flex; gap: 8px; margin-top: 8px; }
+.offer-row__actions .btn { flex: 1; }
+
+/* Adın yanındaki cinsiyet sembolü */
+.gender-mark { margin-left: 6px; font-size: 0.8em; font-weight: 900; }
+.gender-mark--male { color: var(--male-symbol); }
+.gender-mark--female { color: var(--female-symbol); }

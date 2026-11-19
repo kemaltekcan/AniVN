@@ -1,0 +1,11 @@
+/* Moderasyon ve yazma yasağı */
+
+.ban-notice { margin-bottom: 12px; padding: 10px 12px; border: 1px solid var(--danger); border-radius: 12px; background: var(--card); font-size: 0.9rem; overflow-wrap: anywhere; }
+.ban-notice__reason { display: block; margin-top: 4px; color: var(--muted); }
+
+/* Moderatör şikayet paneli */
+.report-list { max-height: 60vh; overflow-y: auto; }
+.report-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; overflow-wrap: anywhere; }
+.report-card__snapshot { margin: 6px 0; padding: 8px; max-height: 160px; overflow-y: auto; border-radius: 8px; background: var(--bg); white-space: pre-wrap; }
+.report-card__items { margin: 6px 0; padding-left: 18px; }
+.report-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }

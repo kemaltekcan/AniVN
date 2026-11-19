@@ -1,0 +1,55 @@
+/* Renkler ve boyutlar. Açık/koyu tema burada tanımlanır. */
+:root {
+  --bg: #f6f4fb;
+  --text: #231f3a;
+  --muted: #6b6788;
+  --card: #ffffff;
+  --line: #e3def2;
+  --accent: #c2255c;
+  --on-accent: #ffffff;
+  --nav-bg: #ebebf0;
+  --star: #c28a0e;
+  --danger: #d92d3a;
+  --success: #178a45;
+  --selected-bg: #d7f5e4;
+  --selected-text: #0f5132;
+  --blue: #1a6fe0;
+  --male-symbol: #2f7de1;
+  --female-symbol: #e0509b;
+  --male-bg: #dbeafe;
+  --male-text: #1e4fa3;
+  --male-border: #93c5fd;
+  --female-bg: #fce7f3;
+  --female-text: #a3205f;
+  --female-border: #f9a8d4;
+  --gray-bg: #e5e5ea;
+  --gray-border: #cfcfd6;
+  --app-width: 430px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15122a;
+    --text: #ece9fb;
+    --muted: #a29fc0;
+    --card: #201c3d;
+    --line: #352f5c;
+    --accent: #ff7ab0;
+    --on-accent: #2a0f1c;
+    --nav-bg: #201c3d;
+    --selected-bg: #1f5a40;
+    --selected-text: #c8f5dc;
+    --gray-bg: #3a3560;
+    --male-symbol: #6aa7f5;
+    --female-symbol: #f47fb5;
+    --male-bg: #1e3a5f;
+    --male-text: #bfdbfe;
+    --male-border: #3b6ea8;
+    --female-bg: #5b2140;
+    --female-text: #fbcfe8;
+    --female-border: #a64d7c;
+    --gray-border: #4a4478;
+    color-scheme: dark;
+  }
+}
