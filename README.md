@@ -2,6 +2,12 @@
 
 [Türkçe](#türkçe) · [English](#english)
 
+<p align="center">
+  <img src="docs/media/liste.gif" width="30%" alt="Listem: katalogda arama ve eser puanlama / My list: catalog search and rating">
+  <img src="docs/media/profil.gif" width="30%" alt="Profil, gönderiler ve menü / Profile, posts and menu">
+  <img src="docs/media/giris-kvkk.gif" width="30%" alt="Giriş ekranı ve KVKK aydınlatma metni / Sign-in screen and privacy notice">
+</p>
+
 ---
 
 ## Türkçe
@@ -10,15 +16,7 @@
 
 Bu proje, yazılım mühendisliği öğrenimim sırasında **uçtan uca** (arayüz, veritabanı, yetkilendirme, moderasyon, otomatik bakım işleri) bir ürün geliştirme denemesidir.
 
-> **Durum:** Portfolyo projesidir, canlı yayında değildir. Yasal metinler taslaktır.
-
-<!--
-Ekran görüntüleri: docs/screenshots/ klasörüne koyup buraya ekle. Örnek:
-![Keşfet](docs/screenshots/kesfet.png)
-![Listem](docs/screenshots/listem.png)
-![Profil](docs/screenshots/profil.png)
-![Moderasyon paneli](docs/screenshots/moderasyon.png)
--->
+> **Durum:** Portfolyo projesidir. Şu an küçük bir kullanıcı grubuyla kapalı denemededir; herkese açık bir yayın değildir. Yasal metinler taslaktır.
 
 ### Özellikler
 
@@ -98,13 +96,7 @@ Ayrıntılı kurulum ve kural notları için `docs/gelistirme-notlari.md` dosyas
 
 I built it as an **end-to-end** product exercise during my software engineering studies: UI, database, authorization, moderation and automated maintenance jobs.
 
-> **Status:** A portfolio project. It is not publicly deployed, and the legal texts are drafts.
-
-<!--
-Screenshots: put them in docs/screenshots/ and add them here. Example:
-![Discover](docs/screenshots/kesfet.png)
-![My list](docs/screenshots/listem.png)
--->
+> **Status:** A portfolio project. It is currently in a closed trial with a small group of users and is not publicly launched. The legal texts are drafts.
 
 ### Features
 
