@@ -10,6 +10,7 @@ import { readLastSignUpEmailAt, writeLastSignUpEmailAt } from "../../lib/signUpC
 import { signUp } from "./authService";
 import { BirthDateFields } from "./BirthDateFields";
 import type { BirthDateParts } from "./BirthDateFields";
+import { KvkkNoticeDialog } from "./KvkkNoticeDialog";
 
 const TODAY = new Date(); // sayfa açıldığındaki tarih; yıl listesi ve yaş kontrolü bununla yapılır
 const EMPTY_BIRTH_DATE: BirthDateParts = { day: "", month: "", year: "" };
@@ -29,12 +30,15 @@ export function SignUpForm() {
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isConfirmationSent, setIsConfirmationSent] = useState(false);
+  const [hasReadNotice, setHasReadNotice] = useState(false);
+  const [isNoticeOpen, setIsNoticeOpen] = useState(false);
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     const input = { email: email.trim(), password, nick: nick.trim().toLowerCase(), birthDate: toBirthDate(birthDateParts), gender };
     const validationError = validateSignUp(input, TODAY);
     if (validationError) return setError(validationError);
+    if (!hasReadNotice) return setError("Devam etmek için aydınlatma metnini okuduğunu işaretle.");
 
     // Bu cihazdan 15 dakikada bir doğrulama e-postası istenebilir (tarayıcı depolaması; sunucudaki gönderim sınırına ek bir kolaylık).
     const waitMinutes = remainingCooldownMinutes(readLastSignUpEmailAt(), Date.now());
@@ -85,8 +89,15 @@ export function SignUpForm() {
       </div>
       <p className="muted">Kayıttan sonra değiştirilemez. Profilinde herkese görünür.</p>
 
+      <label className="checkbox-label">
+        <input type="checkbox" checked={hasReadNotice} onChange={(e) => setHasReadNotice(e.target.checked)} />
+        KVKK aydınlatma metnini okudum.
+      </label>
+      <button type="button" className="link-button" onClick={() => setIsNoticeOpen(true)}>Aydınlatma metnini oku</button>
+
       {error && <p role="alert" className="error">{error}</p>}
       <button type="submit" className="btn btn--primary btn--wide" disabled={isSubmitting}>{isSubmitting ? "Kaydediliyor…" : "Kayıt ol"}</button>
+      {isNoticeOpen && <KvkkNoticeDialog onClose={() => setIsNoticeOpen(false)} />}
     </form>
   );
 }
