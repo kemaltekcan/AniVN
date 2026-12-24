@@ -14,6 +14,7 @@ import { RelationshipsPanel } from "../relationships/RelationshipsPanel";
 import { useRelationships } from "../relationships/useRelationships";
 import { useRelationshipStatus } from "../relationships/useRelationshipStatus";
 import { ReviewList } from "../reviews/ReviewList";
+import { Bio } from "./Bio";
 import { FavoriteList } from "./FavoriteList";
 import { FollowButton } from "./FollowButton";
 import { PeopleDialog } from "./PeopleDialog";
@@ -76,7 +77,7 @@ export function PublicProfileScreen({ userId, onBack }: Props) {
         onOpenFollowers={() => setOpenPeopleList("followers")}
         relationAction={<OfferButton person={person} status={relationshipStatus.data} onChanged={relationshipStatus.reload} />}
       />
-      <p>{profile.bio || <span className="muted">Henüz biyografi yok.</span>}</p>
+      <Bio text={profile.bio} />
       <div className="profile-actions">
         <FollowButton
           targetUserId={userId}

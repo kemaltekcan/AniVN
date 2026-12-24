@@ -23,6 +23,7 @@ import { PostsPanel } from "../posts/PostsPanel";
 import { usePosts } from "../posts/usePosts";
 import { ReviewEditorDialog } from "../reviews/ReviewEditorDialog";
 import { ReviewsPanel } from "../reviews/ReviewsPanel";
+import { Bio } from "./Bio";
 import { EditProfileForm } from "./EditProfileForm";
 import { GenderPrompt } from "./GenderPrompt";
 import { FavoritesPanel } from "./FavoritesPanel";
@@ -95,7 +96,7 @@ export function ProfileScreen() {
       {state.profile.gender === null && (
         <GenderPrompt onChosen={(gender) => dispatch({ type: "profileSaved", profile: { ...state.profile, gender } })} />
       )}
-      <p>{state.profile.bio || <span className="muted">Henüz biyografi yok.</span>}</p>
+      <Bio text={state.profile.bio} />
 
       <Showcase entries={entries} action={<button type="button" className="link-button" onClick={() => setIsShowcaseOpen(true)}>Düzenle</button>} />
 
