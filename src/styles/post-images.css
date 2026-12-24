@@ -23,4 +23,3 @@
 .work-label { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .work-label__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .work-filter { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.work-filter__actions { display: flex; gap: 12px; }

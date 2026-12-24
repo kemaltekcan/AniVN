@@ -89,3 +89,10 @@ export async function removeFollower(myId: string, followerId: string): Promise<
   const { error } = await supabase.from("follows").delete().eq("follower_id", followerId).eq("followed_id", myId);
   return error ? "Takipçi çıkarılamadı. Tekrar dene." : null;
 }
+
+/** Takip ettiğim kişilerin kimlikleri (Keşfet'teki "Sadece takip ettiklerim" süzgeci için). */
+export async function fetchFollowedIds(userId: string): Promise<ServiceResult<string[]>> {
+  const { data, error } = await supabase.from("follows").select("followed_id").eq("follower_id", userId);
+  if (error) return failed("Takip listesi yüklenemedi.");
+  return succeeded((data as unknown as { followed_id: string }[]).map((row) => row.followed_id));
+}

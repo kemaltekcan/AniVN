@@ -1,5 +1,5 @@
-import { FEED_LIMIT, buildFeed } from "../../domain/feed";
-import type { FeedItem } from "../../domain/feed";
+import { FEED_LIMIT, buildFeed, rangeStart } from "../../domain/feed";
+import type { FeedFilter, FeedItem } from "../../domain/feed";
 import { reactionKey } from "../../domain/reactions";
 import type { ReactionsByKey } from "../../domain/types";
 import { supabase } from "../../lib/supabaseClient";
@@ -9,6 +9,7 @@ import { LIBRARY_COLUMNS } from "../library/libraryService";
 import { collectPostReactions, mapPostRow } from "../posts/postRows";
 import type { PostRow } from "../posts/postRows";
 import { POST_COLUMNS } from "../posts/postsService";
+import { fetchFollowedIds } from "../people/peopleService";
 import { PERSON_COLUMNS } from "../profile/personRows";
 import { mapFeedReviewRow } from "./feedRows";
 import type { FeedReviewRow, MappedFeedReview } from "./feedRows";
@@ -29,16 +30,28 @@ function reactionKeyOf(item: FeedItem): string {
 }
 
 /**
- * Keşfet akışı. workId verilirse sadece o eserle ilgili gönderiler ve incelemeler gelir.
+ * Keşfet akışı. Süzgeç (eser, zaman aralığı, takip edilenler) sunucu sorgusunda uygulanır.
  * Her türden en yeni FEED_LIMIT kadar çekilir, birleştirilip en yeni FEED_LIMIT kadarı gösterilir.
  * İncelemeler "inceleme zamanı"na göre sıralanır; düzenlenen inceleme zamanı yenilendiği için yeniden üste çıkar.
  */
-export async function fetchFeed(currentUserId: string, workId: string | null): Promise<ServiceResult<LoadedFeed>> {
+export async function fetchFeed(currentUserId: string, { workId, range, isFollowedOnly }: FeedFilter): Promise<ServiceResult<LoadedFeed>> {
   let postsQuery = supabase.from("posts").select(POST_COLUMNS).order("created_at", { ascending: false }).limit(FEED_LIMIT);
   let reviewsQuery = supabase.from("library_entries").select(FEED_REVIEW_COLUMNS).neq("review", "").order("reviewed_at", { ascending: false }).limit(FEED_LIMIT);
   if (workId) {
     postsQuery = postsQuery.eq("work_id", workId);
     reviewsQuery = reviewsQuery.eq("work_id", workId);
+  }
+
+  const since = rangeStart(range, Date.now());
+  if (since) {
+    postsQuery = postsQuery.gte("created_at", since);
+    reviewsQuery = reviewsQuery.gte("reviewed_at", since);
+  }
+  if (isFollowedOnly) {
+    const followed = await fetchFollowedIds(currentUserId);
+    if (followed.error !== null) return failed(followed.error);
+    postsQuery = postsQuery.in("user_id", followed.data);
+    reviewsQuery = reviewsQuery.in("user_id", followed.data);
   }
 
   const [postsResult, reviewsResult] = await Promise.all([postsQuery, reviewsQuery]);

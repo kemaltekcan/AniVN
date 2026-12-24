@@ -1,21 +1,25 @@
 import { useState } from "react";
 import { LoadStatusNotice } from "../../components/LoadStatusNotice";
-import { BellIcon, FilterIcon } from "../../components/ui/icons";
+import { BellIcon } from "../../components/ui/icons";
 import { WorkLabel } from "../../components/WorkLabel";
-import { FEED_LIMIT } from "../../domain/feed";
+import type { FeedRange } from "../../domain/feed";
 import { formatUnreadCount } from "../../domain/format";
 import type { Work } from "../../domain/types";
 import { NotificationsScreen } from "../notifications/NotificationsScreen";
 import { useUnreadNotificationCount } from "../notifications/useUnreadNotificationCount";
 import { PostCard } from "../posts/PostCard";
 import { WorkPickerDialog } from "../works/WorkPickerDialog";
+import { FeedFilterBar } from "./FeedFilterBar";
 import { FeedReviewCard } from "./FeedReviewCard";
 import { useFeed } from "./useFeed";
 
 export function FeedScreen() {
   const [selectedWork, setSelectedWork] = useState<Work | null>(null); // seçiliyse sadece bu eserle ilgili paylaşımlar gelir
   const [isPickerOpen, setIsPickerOpen] = useState(false);
-  const { status, items, reload } = useFeed(selectedWork?.id ?? null);
+  const [range, setRange] = useState<FeedRange>("all");
+  const [isFollowedOnly, setIsFollowedOnly] = useState(false);
+  const { status, items, reload } = useFeed({ workId: selectedWork?.id ?? null, range, isFollowedOnly });
+  const isFiltered = selectedWork !== null || range !== "all" || isFollowedOnly;
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const { unreadCount, refreshUnreadCount } = useUnreadNotificationCount();
 
@@ -36,26 +40,24 @@ export function FeedScreen() {
         </button>
       </div>
 
-      <div className="card work-filter">
-        {selectedWork ? (
-          <>
-            <WorkLabel work={selectedWork} />
-            <span className="work-filter__actions">
-              <button type="button" className="link-button" onClick={() => setIsPickerOpen(true)}>Değiştir</button>
-              <button type="button" className="link-button" onClick={() => setSelectedWork(null)}>Filtreyi kaldır</button>
-            </span>
-          </>
-        ) : (
-          <button type="button" className="btn btn--wide" onClick={() => setIsPickerOpen(true)}><FilterIcon size="1em" className="icon--inline" /> Esere göre filtrele</button>
-        )}
-      </div>
-      <p className="muted">
-        {selectedWork ? "Bu eserle ilgili incelemeler ve gönderiler, en yeni başta." : `Son ${FEED_LIMIT} paylaşım, en yeni başta.`}
-      </p>
+      <FeedFilterBar
+        hasWork={selectedWork !== null}
+        range={range}
+        isFollowedOnly={isFollowedOnly}
+        onPickWork={() => setIsPickerOpen(true)}
+        onRangeChange={setRange}
+        onFollowedOnlyChange={setIsFollowedOnly}
+      />
+      {selectedWork && (
+        <div className="card work-filter">
+          <WorkLabel work={selectedWork} />
+          <button type="button" className="link-button" onClick={() => setSelectedWork(null)}>Filtreyi kaldır</button>
+        </div>
+      )}
 
       <LoadStatusNotice status={status} loadingMessage="Paylaşımlar yükleniyor…" failedMessage="Paylaşımlar yüklenemedi." onRetry={reload} />
       {status === "ready" && items.length === 0 && (
-        <p className="muted">{selectedWork ? "Bu eserle ilgili henüz paylaşım yok." : "Henüz paylaşım yok. Profilinden ilk gönderini paylaş."}</p>
+        <p className="muted">{isFiltered ? "Bu filtreyle paylaşım yok." : "Henüz paylaşım yok. Profilinden ilk gönderini paylaş."}</p>
       )}
       {items.map((item) =>
         item.kind === "post"
