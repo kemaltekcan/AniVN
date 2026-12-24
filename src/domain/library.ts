@@ -56,9 +56,35 @@ export function validateNewEntry(input: NewEntryInput): string | null {
   return null;
 }
 
-/** Profildeki "Favoriler": öne çıkarılanlar en üstte, sonra yüksek puandan düşüğe. */
-export function favoriteEntries(entries: LibraryEntry[]): LibraryEntry[] {
-  return [...entries].sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.stars - a.stars);
+export const FAVORITE_SORTS = ["default", "starsDesc", "starsAsc", "newest", "oldest"] as const;
+export type FavoriteSort = (typeof FAVORITE_SORTS)[number];
+
+export const FAVORITE_SORT_LABELS: Record<FavoriteSort, string> = {
+  default: "Varsayılan",
+  starsDesc: "Puan: yüksekten düşüğe",
+  starsAsc: "Puan: düşükten yükseğe",
+  newest: "En son eklenen",
+  oldest: "İlk eklenen",
+};
+
+/**
+ * Profildeki "Favoriler": tek türdeki eserler. Varsayılanda öne çıkarılanlar üstte, sonra yüksek puan;
+ * diğer sıralamalarda öne çıkarma dikkate alınmaz. entries en yeni eklenen başta gelir.
+ */
+export function favoriteEntries(entries: LibraryEntry[], type: WorkType, sort: FavoriteSort): LibraryEntry[] {
+  const ofType = entries.filter((entry) => entry.work.type === type);
+  switch (sort) {
+    case "default":
+      return ofType.sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.stars - a.stars);
+    case "starsDesc":
+      return ofType.sort((a, b) => b.stars - a.stars);
+    case "starsAsc":
+      return ofType.sort((a, b) => a.stars - b.stars);
+    case "newest":
+      return ofType;
+    case "oldest":
+      return ofType.reverse();
+  }
 }
 
 export function entriesWithReview(entries: LibraryEntry[]): LibraryEntry[] {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { LoadStatusNotice } from "../../components/LoadStatusNotice";
-import { entriesWithReview, favoriteEntries } from "../../domain/library";
+import { entriesWithReview } from "../../domain/library";
 import { offerAvailability } from "../../domain/relationships";
 import { toPerson } from "../../domain/profile";
 import { BlockButton } from "../blocks/BlockButton";
@@ -108,7 +108,7 @@ export function PublicProfileScreen({ userId, onBack }: Props) {
         ? <p className="muted">Henüz gönderi yok.</p>
         : content.posts.map((post) => <PostCard key={post.id} post={post} />))}
       {activeTab === "reviews" && <ReviewList entries={reviewedEntries} author={toPerson(userId, profile)} emptyMessage="Henüz inceleme yok." />}
-      {activeTab === "favorites" && <FavoriteList entries={favoriteEntries(content.entries)} emptyMessage="Henüz eser eklememiş." />}
+      {activeTab === "favorites" && <FavoriteList entries={content.entries} emptyMessage="Henüz eser eklememiş." />}
       {activeTab === "relationships" && (
         <RelationshipsPanel
           relationships={relationships.relationships}
