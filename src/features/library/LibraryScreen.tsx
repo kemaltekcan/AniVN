@@ -3,18 +3,34 @@ import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { WORK_TYPES, WORK_TYPE_LABELS, entriesOfType } from "../../domain/library";
 import type { WorkType } from "../../domain/types";
 import { AddWorkForm } from "./AddWorkForm";
-import { LibraryEntryCard } from "./LibraryEntryCard";
+import { ReviewEditorDialog } from "../reviews/ReviewEditorDialog";
+import { LibraryEntryDetails } from "./LibraryEntryDetails";
+import { LibraryTile } from "./LibraryTile";
 import { LibraryStatusNotice } from "./LibraryStatusNotice";
 import { useLibrary } from "./useLibrary";
 
 export function LibraryScreen() {
-  const { status, entries: allEntries, reload, addEntry, removeEntry, togglePin } = useLibrary();
+  const { status, entries: allEntries, reload, addEntry, removeEntry, togglePin, saveReview } = useLibrary();
   const [type, setType] = useState<WorkType>("visual_novel");
   const [entryIdToRemove, setEntryIdToRemove] = useState<string | null>(null);
+  const [openEntryId, setOpenEntryId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
   const entries = entriesOfType(allEntries, type);
   const entryToRemove = allEntries.find((entry) => entry.id === entryIdToRemove);
+
+  const openEntry = allEntries.find((entry) => entry.id === openEntryId);
+
+  function openDetails(entryId: string | null) {
+    setActionError(null);
+    setOpenEntryId(entryId);
+  }
+
+  async function handleSave(entryId: string, review: string, stars: number) {
+    const saveError = await saveReview(entryId, review, stars);
+    if (!saveError) openDetails(null);
+    return saveError;
+  }
 
   async function handleTogglePin(entryId: string) {
     setActionError(await togglePin(entryId));
@@ -23,6 +39,7 @@ export function LibraryScreen() {
   async function handleConfirmRemove(entryId: string) {
     setActionError(await removeEntry(entryId));
     setEntryIdToRemove(null);
+    setOpenEntryId(null);
   }
 
   return (
@@ -43,17 +60,25 @@ export function LibraryScreen() {
         <>
           <AddWorkForm key={type + entries.length} type={type} entries={allEntries} onAdd={addEntry} />
 
-          {actionError && <p role="alert" className="error">{actionError}</p>}
+          {actionError && !openEntry && <p role="alert" className="error">{actionError}</p>}
           {entries.length === 0 && <p className="muted">Bu türde henüz eser yok. Yukarıdan ekleyebilirsin.</p>}
-          {entries.map((entry) => (
-            <LibraryEntryCard
-              key={entry.id}
-              entry={entry}
-              onTogglePin={() => handleTogglePin(entry.id)}
-              onRequestRemove={() => setEntryIdToRemove(entry.id)}
-            />
-          ))}
+          <div className="library-grid">
+            {entries.map((entry) => (
+              <LibraryTile key={entry.id} entry={entry} onOpen={() => openDetails(entry.id)} />
+            ))}
+          </div>
         </>
+      )}
+
+      {openEntry && !entryToRemove && (
+        <ReviewEditorDialog entry={openEntry} onCancel={() => openDetails(null)} onSave={(review, stars) => handleSave(openEntry.id, review, stars)}>
+          <LibraryEntryDetails
+            entry={openEntry}
+            error={actionError}
+            onTogglePin={() => handleTogglePin(openEntry.id)}
+            onRequestRemove={() => setEntryIdToRemove(openEntry.id)}
+          />
+        </ReviewEditorDialog>
       )}
 
       {entryToRemove && (

@@ -25,3 +25,10 @@
 .gender-symbol { font-size: 1.6rem; line-height: 1; }
 .type-tabs .gender-button--male[aria-pressed="true"] { background: var(--male-bg); color: var(--male-text); border-color: var(--male-border); }
 .type-tabs .gender-button--female[aria-pressed="true"] { background: var(--female-bg); color: var(--female-text); border-color: var(--female-border); }
+
+/* Listem ızgarası: sütun sayısı buradan ayarlanır */
+.library-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; margin-top: 12px; }
+.library-tile { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; }
+.library-tile .work-cover { width: 100%; height: auto; aspect-ratio: 2 / 3; border-radius: 10px; font-size: 1.4rem; }
+.library-tile__title { overflow: hidden; font-size: 0.85rem; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; }
+.entry__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
