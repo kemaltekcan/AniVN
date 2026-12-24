@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CommentIcon } from "../../components/ui/icons";
 import type { PersonSummary } from "../../domain/types";
 import { useAppState } from "../../state/useAppState";
 import { useMessageNavigation } from "../navigation/useMessageNavigation";
@@ -28,7 +29,9 @@ export function MessageButton({ person }: Props) {
 
   return (
     <>
-      <button type="button" className="btn btn--wide" onClick={handleClick} disabled={isBusy}>Mesaj gönder</button>
+      <button type="button" className="btn btn--wide" onClick={handleClick} disabled={isBusy}>
+        <CommentIcon size="1em" className="icon--inline" /> Mesaj gönder
+      </button>
       {error && <p role="alert" className="error">{error}</p>}
       {isDialogOpen && (
         <NewMessageDialog

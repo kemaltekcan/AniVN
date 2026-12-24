@@ -47,6 +47,11 @@
 .gender-mark--male { color: var(--male-symbol); }
 .gender-mark--female { color: var(--female-symbol); }
 
+/* Başkasının profili: takip ve mesaj düğmeleri yan yana; hata ya da yükleniyor yazısı alta geçer. */
+.profile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.profile-actions > .btn { flex: 1; width: auto; margin: 0; padding: 5px 8px; font-size: 0.82rem; }
+.profile-actions > :not(.btn) { flex-basis: 100%; order: 1; }
+
 /* Vitrin: profildeki büyük kapaklar ve seçim penceresi */
 .showcase__header { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
 .showcase__grid, .showcase-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }

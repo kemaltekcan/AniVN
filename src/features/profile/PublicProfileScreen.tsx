@@ -77,15 +77,17 @@ export function PublicProfileScreen({ userId, onBack }: Props) {
         relationAction={<OfferButton person={person} status={relationshipStatus.data} onChanged={relationshipStatus.reload} />}
       />
       <p>{profile.bio || <span className="muted">Henüz biyografi yok.</span>}</p>
-      <FollowButton
-        targetUserId={userId}
-        onChanged={() => {
-          followLists.reload();
-          relationshipStatus.reload(); // takip değişince "İstek gönder" düğmesi ve ilişki durumu güncellenir
-          relationships.reload();
-        }}
-      />
-      <MessageButton person={person} />
+      <div className="profile-actions">
+        <FollowButton
+          targetUserId={userId}
+          onChanged={() => {
+            followLists.reload();
+            relationshipStatus.reload(); // takip değişince "İstek gönder" düğmesi ve ilişki durumu güncellenir
+            relationships.reload();
+          }}
+        />
+        <MessageButton person={person} />
+      </div>
       {relationshipStatus.data && offerAvailability(relationshipStatus.data) === "need_mutual_follow" && (
         <p className="muted">İstek göndermek için birbirinizi takip etmeniz gerekir.</p>
       )}
