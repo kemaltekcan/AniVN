@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import { StarRating } from "../../components/ui/StarRating";
 import { WorkCover } from "../../components/ui/WorkCover";
 import { WorkSummary } from "../../components/WorkSummary";
-import { WORK_TYPE_LABELS, describeWork, validateNewEntry } from "../../domain/library";
+import { WORK_TYPE_LABELS, describeWork, toSearchTerm, validateNewEntry } from "../../domain/library";
 import { MAX_REVIEW_LENGTH } from "../../domain/rules";
 import type { LibraryEntry, NewEntryInput, Work, WorkType } from "../../domain/types";
 import { useWorkSearch } from "./useWorkSearch";
@@ -44,22 +44,27 @@ export function AddWorkForm({ type, entries, onAdd }: Props) {
   }
 
   if (!selectedWork) {
+    const isTyping = toSearchTerm(query) !== ""; // sonuçlar ancak yazınca açılır, sayfa rahat kaysın
     return (
       <div className="card">
         <label htmlFor="work-search">{WORK_TYPE_LABELS[type]} ara</label>
         <input id="work-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Katalogda ara" autoComplete="off" />
-        {search.hasFailed && <p role="alert" className="error">Katalog aranamadı. Tekrar dene.</p>}
         {search.isCatalogEmpty && <p className="muted">Bu tür için katalog henüz hazır değil.</p>}
-        {!search.isCatalogEmpty && !search.hasFailed && search.isSearching && search.works.length === 0 && <p className="muted">Aranıyor…</p>}
-        {!search.isCatalogEmpty && !search.hasFailed && !search.isSearching && search.works.length === 0 && <p className="muted">Katalogda bulunamadı.</p>}
-        <div className="search-results">
-          {search.works.map((work) => (
-            <button key={work.id} type="button" className="search-result" onClick={() => setSelectedWork(work)}>
-              <WorkCover title={work.title} coverUrl={work.coverUrl} />
-              <span><strong>{work.title}</strong> {describeWork(work) && <span className="muted">{describeWork(work)}</span>}</span>
-            </button>
-          ))}
-        </div>
+        {isTyping && (
+          <>
+            {search.hasFailed && <p role="alert" className="error">Katalog aranamadı. Tekrar dene.</p>}
+            {!search.isCatalogEmpty && !search.hasFailed && search.isSearching && search.works.length === 0 && <p className="muted">Aranıyor…</p>}
+            {!search.isCatalogEmpty && !search.hasFailed && !search.isSearching && search.works.length === 0 && <p className="muted">Katalogda bulunamadı.</p>}
+            <div className="search-results">
+              {search.works.map((work) => (
+                <button key={work.id} type="button" className="search-result" onClick={() => setSelectedWork(work)}>
+                  <WorkCover title={work.title} coverUrl={work.coverUrl} />
+                  <span><strong>{work.title}</strong> {describeWork(work) && <span className="muted">{describeWork(work)}</span>}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     );
   }
