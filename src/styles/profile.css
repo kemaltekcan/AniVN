@@ -46,3 +46,15 @@
 .gender-mark { margin-left: 6px; font-size: 0.8em; font-weight: 900; }
 .gender-mark--male { color: var(--male-symbol); }
 .gender-mark--female { color: var(--female-symbol); }
+
+/* Vitrin: profildeki büyük kapaklar ve seçim penceresi */
+.showcase__header { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+.showcase__grid, .showcase-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.showcase__grid { margin: 8px 0 0; padding: 0; list-style: none; text-align: center; }
+.showcase__grid .work-cover, .showcase-picker .work-cover { width: 100%; height: auto; aspect-ratio: 2 / 3; border-radius: 10px; font-size: 1.4rem; }
+.showcase__title { display: block; overflow: hidden; margin-top: 4px; font-size: 0.78rem; white-space: nowrap; text-overflow: ellipsis; }
+.showcase__rating { display: block; }
+.showcase-picker { max-height: 50vh; overflow-y: auto; }
+.showcase-picker__item { position: relative; min-width: 0; padding: 3px; border: 2px solid transparent; border-radius: 12px; background: none; color: inherit; font: inherit; }
+.showcase-picker__item[aria-pressed="true"] { border-color: var(--accent); }
+.showcase-picker__order { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; }

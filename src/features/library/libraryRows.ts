@@ -13,6 +13,7 @@ export type LibraryRow = {
   id: string;
   rating: number;
   is_pinned: boolean;
+  showcase_slot: number | null;
   review: string;
   reviewed_at: string | null;
   started_on: string | null;
@@ -37,6 +38,7 @@ export function mapLibraryRow(row: LibraryRow, currentUserId: string): MappedLib
     work: mapWorkRow(row.work),
     stars: row.rating,
     pinned: row.is_pinned,
+    showcaseSlot: row.showcase_slot,
     review: row.review,
     reviewedAt: row.reviewed_at ? Date.parse(row.reviewed_at) : 0,
     startedOn: row.started_on ?? "",

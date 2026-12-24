@@ -31,16 +31,19 @@ import { PeopleDialog } from "./PeopleDialog";
 import type { PeopleListKind } from "./PeopleDialog";
 import { ProfileHeader } from "./ProfileHeader";
 import { ProfileTabs } from "./ProfileTabs";
+import { Showcase } from "./Showcase";
+import { ShowcaseDialog } from "./ShowcaseDialog";
 import type { ProfileTabId } from "./ProfileTabs";
 
 export function ProfileScreen() {
   const { state, dispatch, userId } = useAppState();
-  const { entries, saveReview } = useLibrary();
+  const { entries, saveReview, saveShowcase } = useLibrary();
   const { posts } = usePosts();
   const followLists = useFollowLists(userId);
   const relationships = useRelationships(userId);
   const { unseenCount, refreshUnseenCount } = useUnseenOfferCount();
   const { openProfile } = useProfileNavigation();
+  const [isShowcaseOpen, setIsShowcaseOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [activeTab, setActiveTab] = useState<ProfileTabId>("posts");
   const [isOffersOpen, setIsOffersOpen] = useState(false);
@@ -94,6 +97,8 @@ export function ProfileScreen() {
       )}
       <p>{state.profile.bio || <span className="muted">Henüz biyografi yok.</span>}</p>
 
+      <Showcase entries={entries} action={<button type="button" className="link-button" onClick={() => setIsShowcaseOpen(true)}>Düzenle</button>} />
+
       <ProfileTabs
         activeTab={activeTab}
         counts={{ posts: posts.length, reviews: entriesWithReview(entries).length, favorites: entries.length, relationships: relationships.relationships.length }}
@@ -115,6 +120,7 @@ export function ProfileScreen() {
         />
       )}
 
+      {isShowcaseOpen && <ShowcaseDialog entries={entries} onSave={saveShowcase} onClose={() => setIsShowcaseOpen(false)} />}
       {isOffersOpen && (
         <OffersDialog
           onAccepted={relationships.reload}

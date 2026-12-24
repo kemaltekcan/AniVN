@@ -11,7 +11,7 @@ import type { LibraryRow, WorkRow } from "./libraryRows";
 
 // Bir liste kaydı, eseriyle ve inceleme beğeni/yorumlarıyla birlikte tek sorguda gelir.
 export const LIBRARY_COLUMNS =
-  `id, rating, is_pinned, review, reviewed_at, started_on, finished_on, work:works(id, title, type, release_year, anime_format, cover_url), ${reactionColumns(REVIEW_REACTION_TABLES)}`;
+  `id, rating, is_pinned, showcase_slot, review, reviewed_at, started_on, finished_on, work:works(id, title, type, release_year, anime_format, cover_url), ${reactionColumns(REVIEW_REACTION_TABLES)}`;
 
 // Aramada fazladan getirilen eser sayısı: listede olanlar çıkarıldıktan sonra yeterli sonuç kalsın.
 const SEARCH_FETCH_LIMIT = 15;
@@ -91,6 +91,12 @@ export async function removeLibraryEntry(entryId: string): Promise<string | null
 export async function setEntryPinned(entryId: string, isPinned: boolean): Promise<string | null> {
   const { error } = await supabase.from("library_entries").update({ is_pinned: isPinned }).eq("id", entryId);
   return error ? "Değişiklik kaydedilemedi. Tekrar dene." : null;
+}
+
+/** Vitrindeki eserleri sırasıyla kaydeder; boş liste otomatik vitrine döner. */
+export async function saveShowcaseSelection(entryIds: string[]): Promise<string | null> {
+  const { error } = await supabase.rpc("set_showcase", { entry_ids: entryIds });
+  return error ? "Vitrin kaydedilemedi. Tekrar dene." : null;
 }
 
 /** İnceleme ve puan birlikte kaydedilir. İnceleme zamanını sunucu belirler (metin ya da puan değişince yenilenir); kaydedilen zamanı (milisaniye, inceleme yoksa 0) döndürür. */

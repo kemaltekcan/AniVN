@@ -20,6 +20,7 @@ import { PeopleDialog } from "./PeopleDialog";
 import type { PeopleListKind } from "./PeopleDialog";
 import { ProfileHeader } from "./ProfileHeader";
 import { ProfileTabs } from "./ProfileTabs";
+import { Showcase } from "./Showcase";
 import type { ProfileTabId } from "./ProfileTabs";
 import { useFollowLists } from "./useFollowLists";
 import { usePublicProfile } from "./usePublicProfile";
@@ -91,6 +92,8 @@ export function PublicProfileScreen({ userId, onBack }: Props) {
       {relationshipStatus.data && offerAvailability(relationshipStatus.data) === "offer_received" && (
         <p className="muted">Bu kişi sana istek gönderdi. Kendi profilindeki İstekler bölümünden yanıtlayabilirsin.</p>
       )}
+
+      <Showcase entries={content.entries} />
 
       <ProfileTabs
         activeTab={activeTab}

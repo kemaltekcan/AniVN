@@ -14,6 +14,7 @@ export type LibraryAction =
   | { type: "loadFailed" }
   | { type: "entryAdded"; entry: LibraryEntry }
   | { type: "entryRemoved"; entryId: string }
+  | { type: "showcaseSaved"; entryIds: string[] }
   | { type: "pinSet"; entryId: string; isPinned: boolean }
   | { type: "reviewSaved"; entryId: string; review: string; stars: number; reviewedAt: number };
 
@@ -33,6 +34,11 @@ export function libraryReducer(state: LibraryState, action: LibraryAction): Libr
       return { ...state, entries: [action.entry, ...state.entries] };
     case "entryRemoved":
       return { ...state, entries: state.entries.filter((entry) => entry.id !== action.entryId) };
+    case "showcaseSaved":
+      return {
+        ...state,
+        entries: state.entries.map((entry) => ({ ...entry, showcaseSlot: action.entryIds.indexOf(entry.id) + 1 || null })),
+      };
     case "pinSet":
       return updateEntry(state, action.entryId, (entry) => ({ ...entry, pinned: action.isPinned }));
     case "reviewSaved":

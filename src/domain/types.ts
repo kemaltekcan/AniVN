@@ -36,6 +36,7 @@ export type LibraryEntry = {
   work: Work;
   stars: number; // 1-10
   pinned: boolean;
+  showcaseSlot: number | null; // vitrindeki sırası (1-3); seçilmediyse null
   review: string; // boşsa inceleme yok
   reviewedAt: number; // incelemenin yazıldığı zaman; inceleme yoksa 0
   startedOn: string; // "YYYY-MM-DD" ya da boş
