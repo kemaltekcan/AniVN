@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { PASSWORD_RESET_COOLDOWN_MINUTES } from "../../domain/passwordReset";
 import { requestPasswordReset } from "./authService";
+import { ArrowLeftIcon } from "../../components/ui/icons";
 
 type Props = { onBack: () => void };
 
@@ -25,7 +26,7 @@ export function ForgotPasswordForm({ onBack }: Props) {
     setIsSent(true);
   }
 
-  const backButton = <button type="button" className="link-button" onClick={onBack}>← Girişe dön</button>;
+  const backButton = <button type="button" className="link-button" onClick={onBack}><ArrowLeftIcon size="1em" className="icon--inline" /> Girişe dön</button>;
 
   if (isSent) {
     return (

@@ -5,6 +5,7 @@ import { REPORT_REASONS, validateReport } from "../../domain/reports";
 import { MAX_REPORT_DETAILS_LENGTH } from "../../domain/rules";
 import type { ReportReason, ReportTargetKind } from "../../domain/types";
 import { reportContent } from "./reportsService";
+import { CloseIcon } from "../../components/ui/icons";
 
 type Props = {
   kind: ReportTargetKind;
@@ -68,7 +69,7 @@ export function ReportDialog({ kind, targetId, subject, onClose }: Props) {
     <ModalFrame label="Şikayet et" onClose={onClose}>
       <div className="dialog__header">
         <strong>Şikayet et</strong>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat">✕</button>
+        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat"><CloseIcon /></button>
       </div>
       <p className="muted">{subject} neden şikayet ediyorsun?</p>
       <div className="report-reasons" role="radiogroup" aria-label="Şikayet sebebi">

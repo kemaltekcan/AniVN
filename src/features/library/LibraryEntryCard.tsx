@@ -2,6 +2,7 @@ import { SpoilerText } from "../../components/ui/SpoilerText";
 import { WorkSummary } from "../../components/WorkSummary";
 import { formatDate } from "../../domain/library";
 import type { LibraryEntry } from "../../domain/types";
+import { CloseIcon, PinIcon } from "../../components/ui/icons";
 
 type Props = {
   entry: LibraryEntry;
@@ -16,7 +17,7 @@ export function LibraryEntryCard({ entry, onTogglePin, onRequestRemove }: Props)
     <article className="card">
       <div className="panel-row">
         <WorkSummary work={entry.work} stars={entry.stars} isPinned={entry.pinned} />
-        <button type="button" className="icon-button" onClick={onRequestRemove} aria-label={`${entry.work.title} eserini listeden sil`}>✕</button>
+        <button type="button" className="icon-button" onClick={onRequestRemove} aria-label={`${entry.work.title} eserini listeden sil`}><CloseIcon /></button>
       </div>
 
       {entry.review && <SpoilerText text={entry.review} />}
@@ -26,7 +27,7 @@ export function LibraryEntryCard({ entry, onTogglePin, onRequestRemove }: Props)
         </p>
       )}
       <button type="button" className={`btn btn--small ${entry.pinned ? "btn--on" : ""}`} onClick={onTogglePin}>
-        📌 {entry.pinned ? "Öne çıkarıldı" : "Öne çıkar"}
+        <PinIcon size="1em" className="icon--inline" /> {entry.pinned ? "Öne çıkarıldı" : "Öne çıkar"}
       </button>
     </article>
   );

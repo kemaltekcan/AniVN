@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ModalFrame } from "../../components/ui/ModalFrame";
 import { ReportGroupList } from "./ReportGroupList";
+import { CloseIcon } from "../../components/ui/icons";
 
 type Props = { onClose: () => void };
 
@@ -12,7 +13,7 @@ export function ReportsDialog({ onClose }: Props) {
     <ModalFrame label="Şikayetler" onClose={onClose}>
       <div className="dialog__header">
         <strong>Şikayetler</strong>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus>✕</button>
+        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus><CloseIcon /></button>
       </div>
       <div className="type-tabs">
         <button type="button" aria-pressed={!isResolvedTab} onClick={() => setIsResolvedTab(false)}>Bekleyen</button>

@@ -7,6 +7,16 @@ export function timeAgo(timestamp: number, now: number = Date.now()): string {
   return `${Math.floor(minutes / 1440)} g`;
 }
 
+const MONTH_NAMES = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+const FULL_DATE_AFTER_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** Gönderi, mesaj ve bildirimlerdeki zaman: 7 güne kadar "5 dk", "3 sa", "2 g"; bir hafta geçince "24 Ara 2026". */
+export function formatTimestamp(timestamp: number, now: number = Date.now()): string {
+  if (now - timestamp < FULL_DATE_AFTER_MS) return timeAgo(timestamp, now);
+  const date = new Date(timestamp);
+  return `${date.getDate()} ${MONTH_NAMES[date.getMonth()]} ${date.getFullYear()}`;
+}
+
 /** Metnin ilk maxLength karakteri; kesildiyse sonuna "…" ekler. */
 export function excerpt(text: string, maxLength: number): string {
   const characters = [...text];

@@ -7,7 +7,7 @@ export const RELATIONSHIP_KINDS: RelationshipKind[] = ["friend", "confidant"];
 
 export const RELATIONSHIP_LABELS: Record<RelationshipKind, string> = {
   friend: "Arkadaş",
-  confidant: "✨ Sırdaş",
+  confidant: "Sırdaş",
 };
 
 /** Kurulmuş bir ilişki. lastSeenAt (milisaniye): çevrim içi bilgisi; görmeye iznimiz yoksa ya da hiç kaydı yoksa null. */

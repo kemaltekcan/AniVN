@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { timeAgo } from "../domain/format";
+import { formatTimestamp } from "../domain/format";
 import { profileTitle } from "../domain/profile";
 import type { PersonSummary } from "../domain/types";
 import { useProfileNavigation } from "../features/navigation/useProfileNavigation";
@@ -38,7 +38,7 @@ export function AuthorLine({ author, timestamp, label, action }: Props) {
         </div>
         <div className="muted">
           {showNick && <><ProfileLink personId={author.id} className="author-line__name">@{author.nick}</ProfileLink>{" · "}</>}
-          {timeAgo(timestamp)}{label ? ` · ${label}` : ""}
+          {formatTimestamp(timestamp)}{label ? ` · ${label}` : ""}
         </div>
       </div>
       {action}

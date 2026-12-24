@@ -6,6 +6,7 @@ import { ModalFrame } from "../../components/ui/ModalFrame";
 import { profileTitle } from "../../domain/profile";
 import type { PersonSummary } from "../../domain/types";
 import { useBlockedUsers } from "./useBlockedUsers";
+import { CloseIcon } from "../../components/ui/icons";
 
 type Props = { onClose: () => void };
 
@@ -28,7 +29,7 @@ export function BlockedUsersDialog({ onClose }: Props) {
     <ModalFrame label="Engellediklerim" onClose={onClose}>
       <div className="dialog__header">
         <strong>Engellediklerim</strong>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus>✕</button>
+        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus><CloseIcon /></button>
       </div>
 
       <div className="people-list">

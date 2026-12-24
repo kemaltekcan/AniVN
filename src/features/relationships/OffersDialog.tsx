@@ -8,6 +8,7 @@ import { profileTitle } from "../../domain/profile";
 import type { LoadStatus } from "../../lib/loadStatus";
 import { useAppState } from "../../state/useAppState";
 import { fetchIncomingOffers, markOffersSeen, respondToOffer } from "./relationshipsService";
+import { CloseIcon } from "../../components/ui/icons";
 
 type Props = {
   onAccepted: () => void; // bir istek kabul edilince ilişkiler listesini yenilemek için
@@ -54,7 +55,7 @@ export function OffersDialog({ onAccepted, onClose }: Props) {
     <ModalFrame label="İstekler" onClose={onClose}>
       <div className="dialog__header">
         <strong>İstekler</strong>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus>✕</button>
+        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus><CloseIcon /></button>
       </div>
       {error && <p role="alert" className="error">{error}</p>}
       <div className="people-list">

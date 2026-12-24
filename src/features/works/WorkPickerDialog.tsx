@@ -4,6 +4,7 @@ import { WorkCover } from "../../components/ui/WorkCover";
 import { WORK_TYPES, WORK_TYPE_LABELS, describeWork } from "../../domain/library";
 import type { LibraryEntry, Work, WorkType } from "../../domain/types";
 import { useWorkSearch } from "../library/useWorkSearch";
+import { CloseIcon } from "../../components/ui/icons";
 
 type Props = {
   onSelect: (work: Work) => void;
@@ -23,7 +24,7 @@ export function WorkPickerDialog({ onSelect, onClose }: Props) {
     <ModalFrame label="Eser seç" onClose={onClose}>
       <div className="panel-row">
         <strong>Eser seç</strong>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus>✕</button>
+        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus><CloseIcon /></button>
       </div>
 
       <div className="type-tabs">

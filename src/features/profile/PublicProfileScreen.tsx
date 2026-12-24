@@ -24,6 +24,7 @@ import type { ProfileTabId } from "./ProfileTabs";
 import { useFollowLists } from "./useFollowLists";
 import { usePublicProfile } from "./usePublicProfile";
 import { useAppState } from "../../state/useAppState";
+import { ArrowLeftIcon } from "../../components/ui/icons";
 
 type Props = {
   userId: string; // profiline bakılan kişi
@@ -41,7 +42,7 @@ export function PublicProfileScreen({ userId, onBack }: Props) {
   const [activeTab, setActiveTab] = useState<ProfileTabId>("posts");
   const [openPeopleList, setOpenPeopleList] = useState<PeopleListKind | null>(null);
 
-  const backButton = <button type="button" className="link-button" onClick={onBack}>← Geri</button>;
+  const backButton = <button type="button" className="link-button" onClick={onBack}><ArrowLeftIcon size="1em" className="icon--inline" /> Geri</button>;
   const { profile } = content;
   if (content.status !== "ready" || !profile) {
     return (

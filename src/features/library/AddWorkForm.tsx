@@ -7,6 +7,7 @@ import { WORK_TYPE_LABELS, describeWork, validateNewEntry } from "../../domain/l
 import { MAX_REVIEW_LENGTH } from "../../domain/rules";
 import type { LibraryEntry, NewEntryInput, Work, WorkType } from "../../domain/types";
 import { useWorkSearch } from "./useWorkSearch";
+import { PinIcon } from "../../components/ui/icons";
 
 type Props = {
   type: WorkType;
@@ -74,7 +75,7 @@ export function AddWorkForm({ type, entries, onAdd }: Props) {
       <StarRating value={stars} onChange={setStars} />
 
       <label className="checkbox-label">
-        <input type="checkbox" checked={pinned} onChange={(e) => setPinned(e.target.checked)} /> 📌 Öne çıkar
+        <input type="checkbox" checked={pinned} onChange={(e) => setPinned(e.target.checked)} /> <PinIcon size="1em" className="icon--inline" /> Öne çıkar
       </label>
       <p className="muted">Puanın düşük olsa bile listenin en üstünde görünür ve eşleşmelerde bu eseri okuyanlar sana önerilir.</p>
 

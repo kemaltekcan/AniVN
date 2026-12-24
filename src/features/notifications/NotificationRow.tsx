@@ -1,5 +1,5 @@
 import { Avatar } from "../../components/ui/Avatar";
-import { timeAgo } from "../../domain/format";
+import { formatTimestamp } from "../../domain/format";
 import { notificationAction, notificationDetail } from "../../domain/notifications";
 import { profileTitle } from "../../domain/profile";
 import type { AppNotification } from "../../domain/types";
@@ -22,7 +22,7 @@ export function NotificationRow({ notification, isHighlighted, onSelect }: Props
       <div className="notification-row__text">
         <div><strong>{title}</strong> {notificationAction(notification)}</div>
         {detail && <div className="notification-row__detail muted">{detail}</div>}
-        <div className="muted">{timeAgo(notification.createdAt)}</div>
+        <div className="muted">{formatTimestamp(notification.createdAt)}</div>
       </div>
     </button>
   );

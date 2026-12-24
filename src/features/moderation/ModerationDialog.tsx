@@ -7,6 +7,7 @@ import { MAX_MODERATION_REASON_LENGTH } from "../../domain/rules";
 import { ModerationChoicesForm } from "./ModerationChoicesForm";
 import { fetchUserModerationStatus, moderateContent, moderateUser } from "./moderationService";
 import { useModeration } from "./useModeration";
+import { CloseIcon } from "../../components/ui/icons";
 
 type Props = {
   kind: ModerationKind;
@@ -109,7 +110,7 @@ export function ModerationDialog({ kind, targetId, ownerId, subject, onClose, on
     <ModalFrame label="Moderasyon" onClose={onClose}>
       <div className="dialog__header">
         <strong>Moderasyon</strong>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat">✕</button>
+        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat"><CloseIcon /></button>
       </div>
       <p className="muted">{subject} ne yapmak istiyorsun?</p>
       <ModerationChoicesForm kind={kind} choices={choices} currentBan={status.ban} onChange={setChoices} />

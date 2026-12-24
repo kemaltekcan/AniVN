@@ -30,10 +30,11 @@
 
 .work-cover--image { display: block; object-fit: cover; background: var(--line); }
 
-.stars { color: var(--star); letter-spacing: 1px; }
+.stars { display: inline-flex; gap: 1px; color: var(--star); vertical-align: -0.12em; }
+.icon--inline { vertical-align: -0.15em; }
 .star-input { display: flex; }
 .star-input__cell { flex: 1; text-align: center; }
-.star-input__cell button { width: 100%; border: 0; background: none; color: var(--star); font-size: 1.6rem; padding: 0 2px; }
+.star-input__cell button { display: grid; place-items: center; width: 100%; border: 0; background: none; color: var(--star); font-size: 1.6rem; padding: 0 2px; }
 .star-input__cell span { display: block; height: 16px; font-size: 0.72rem; color: var(--muted); }
 
 .spoiler {

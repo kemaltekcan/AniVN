@@ -2,6 +2,7 @@ import { LoadStatusNotice } from "../../components/LoadStatusNotice";
 import { useProfileNavigation } from "../navigation/useProfileNavigation";
 import { NotificationRow } from "./NotificationRow";
 import { useNotifications } from "./useNotifications";
+import { ArrowLeftIcon } from "../../components/ui/icons";
 
 type Props = {
   onBack: () => void;
@@ -16,7 +17,7 @@ export function NotificationsScreen({ onBack, onSeen }: Props) {
   return (
     <>
       <div className="screen-header">
-        <button type="button" className="round-button" onClick={onBack} aria-label="Geri">←</button>
+        <button type="button" className="round-button" onClick={onBack} aria-label="Geri"><ArrowLeftIcon /></button>
         <strong>Bildirimler</strong>
         <span className="screen-header__spacer" />
       </div>

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { timeAgo } from "../../domain/format";
+import { formatTimestamp } from "../../domain/format";
 import type { Message } from "../../domain/types";
 
 type Props = {
@@ -19,7 +19,7 @@ export function MessageList({ messages, userId }: Props) {
       {messages.map((message) => (
         <div key={message.id} className={`message ${message.senderId === userId ? "message--mine" : "message--theirs"}`}>
           <div>{message.text}</div>
-          <div className="message__time">{timeAgo(message.createdAt)}</div>
+          <div className="message__time">{formatTimestamp(message.createdAt)}</div>
         </div>
       ))}
     </div>

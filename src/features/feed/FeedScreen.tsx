@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { LoadStatusNotice } from "../../components/LoadStatusNotice";
-import { BellIcon } from "../../components/ui/icons";
+import { BellIcon, FilterIcon } from "../../components/ui/icons";
 import { WorkLabel } from "../../components/WorkLabel";
 import { FEED_LIMIT } from "../../domain/feed";
 import { formatUnreadCount } from "../../domain/format";
@@ -46,7 +46,7 @@ export function FeedScreen() {
             </span>
           </>
         ) : (
-          <button type="button" className="btn btn--wide" onClick={() => setIsPickerOpen(true)}>📚 Esere göre filtrele</button>
+          <button type="button" className="btn btn--wide" onClick={() => setIsPickerOpen(true)}><FilterIcon size="1em" className="icon--inline" /> Esere göre filtrele</button>
         )}
       </div>
       <p className="muted">

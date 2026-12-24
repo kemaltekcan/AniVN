@@ -5,6 +5,7 @@ import type { RelationshipKind } from "../../domain/relationships";
 import { profileTitle } from "../../domain/profile";
 import type { PersonSummary } from "../../domain/types";
 import { sendOffer } from "./relationshipsService";
+import { CloseIcon } from "../../components/ui/icons";
 
 type Props = {
   person: PersonSummary;
@@ -31,7 +32,7 @@ export function OfferDialog({ person, onSent, onClose }: Props) {
     <ModalFrame label="İlişki isteği" onClose={onClose}>
       <div className="dialog__header">
         <strong>İlişki türü seç</strong>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus>✕</button>
+        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus><CloseIcon /></button>
       </div>
       <p className="muted">{profileTitle(person)} kişisine hangi ilişki için istek göndermek istiyorsun?</p>
       {RELATIONSHIP_KINDS.map((kind) => (

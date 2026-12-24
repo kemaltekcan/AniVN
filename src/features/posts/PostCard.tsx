@@ -6,6 +6,7 @@ import { useModeration } from "../moderation/useModeration";
 import { ReactionBar } from "../reactions/ReactionBar";
 import { ReportButton } from "../reports/ReportButton";
 import { PostImageView } from "./PostImageView";
+import { CloseIcon } from "../../components/ui/icons";
 
 type Props = {
   post: Post;
@@ -23,7 +24,7 @@ export function PostCard({ post, onRequestRemove, onRequestRemoveImage }: Props)
         author={post.author}
         timestamp={post.createdAt}
         action={onRequestRemove
-          ? <button type="button" className="icon-button" onClick={onRequestRemove} aria-label="Gönderiyi sil">✕</button>
+          ? <button type="button" className="icon-button" onClick={onRequestRemove} aria-label="Gönderiyi sil"><CloseIcon /></button>
           : <>
               <ModerationButton kind="post" targetId={post.id} ownerId={post.author.id} subject="Bu gönderiyle" />
               <ReportButton kind="post" targetId={post.id} ownerId={post.author.id} subject="Bu gönderiyi" />

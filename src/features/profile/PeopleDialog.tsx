@@ -3,6 +3,7 @@ import { ModalFrame } from "../../components/ui/ModalFrame";
 import { PersonRow } from "../../components/PersonRow";
 import type { PersonSummary } from "../../domain/types";
 import type { LoadStatus } from "../../lib/loadStatus";
+import { CloseIcon } from "../../components/ui/icons";
 
 export type PeopleListKind = "following" | "followers";
 
@@ -36,7 +37,7 @@ export function PeopleDialog({ kind, people, status, isOwnProfile, actionError, 
     <ModalFrame label={title} onClose={onClose}>
       <div className="dialog__header">
         <strong>{title}</strong>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus>✕</button>
+        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus><CloseIcon /></button>
       </div>
 
       {actionError && <p role="alert" className="error">{actionError}</p>}

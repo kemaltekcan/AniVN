@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
-import { ImageIcon } from "../../components/ui/icons";
+import { BookIcon, ImageIcon } from "../../components/ui/icons";
 import { WorkLabel } from "../../components/WorkLabel";
 import { validateNewPost } from "../../domain/posts";
 import { MAX_POST_LENGTH } from "../../domain/rules";
@@ -106,7 +106,7 @@ export function PostComposer({ onSubmit, onRemoveImage }: Props) {
             <ImageIcon />
           </button>
           <button type="button" className="composer__work-button" onClick={() => setIsPickerOpen(true)} disabled={isSaving}>
-            📚 {work ? "Eseri değiştir" : "Eser seç"} <span className="muted">(opsiyonel)</span>
+            <BookIcon size="1em" className="icon--inline" /> {work ? "Eseri değiştir" : "Eser seç"} <span className="muted">(opsiyonel)</span>
           </button>
           <span className="muted">{isPreparing ? "Görsel hazırlanıyor…" : `${text.length}/${MAX_POST_LENGTH}`}</span>
         </span>

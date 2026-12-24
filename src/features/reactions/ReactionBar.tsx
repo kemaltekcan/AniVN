@@ -12,6 +12,7 @@ import { useModeration } from "../moderation/useModeration";
 import { useProfileNavigation } from "../navigation/useProfileNavigation";
 import { ReportButton } from "../reports/ReportButton";
 import { useReactions } from "./useReactions";
+import { CloseIcon, CommentIcon, HeartIcon } from "../../components/ui/icons";
 
 const REMOVE_PREVIEW_LENGTH = 40;
 
@@ -62,10 +63,10 @@ export function ReactionBar({ target, ownerId }: Props) {
     <div className="reactions">
       <div className="reactions__buttons">
         <button type="button" className={`btn btn--small ${reactions.isLikedByMe ? "btn--on" : ""}`} onClick={() => runAction(() => toggleLike(target))} aria-pressed={reactions.isLikedByMe}>
-          {reactions.isLikedByMe ? "♥" : "♡"} {reactions.likeCount}
+          <HeartIcon filled={reactions.isLikedByMe} size="1em" className="icon--inline" /> {reactions.likeCount}
         </button>
         <button type="button" className={`btn btn--small ${isCommentsOpen ? "btn--on" : ""}`} onClick={() => setIsCommentsOpen(!isCommentsOpen)} aria-expanded={isCommentsOpen}>
-          💬 {visibleComments.length}
+          <CommentIcon size="1em" className="icon--inline" /> {visibleComments.length}
         </button>
       </div>
       {!isCommentsOpen && error && <p role="alert" className="error">{error}</p>}
@@ -80,7 +81,7 @@ export function ReactionBar({ target, ownerId }: Props) {
                 <span>{isMine ? <strong>Sen</strong> : <button type="button" className="link-button" onClick={() => openProfile(comment.author.id)}><strong>{profileTitle(comment.author)}</strong></button>} {comment.text}</span>
                 <ModerationButton kind={commentKind} targetId={comment.id} ownerId={comment.author.id} subject="Bu yorumla" />
                 <ReportButton kind={commentKind} targetId={comment.id} ownerId={comment.author.id} subject="Bu yorumu" />
-                {canRemove && <button type="button" className="icon-button" onClick={() => setCommentIdToRemove(comment.id)} aria-label="Yorumu sil">✕</button>}
+                {canRemove && <button type="button" className="icon-button" onClick={() => setCommentIdToRemove(comment.id)} aria-label="Yorumu sil"><CloseIcon /></button>}
               </div>
             );
           })}

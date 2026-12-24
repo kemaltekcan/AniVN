@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ModalFrame } from "../../components/ui/ModalFrame";
 import { LEGAL_SECTIONS } from "../../domain/legal";
 import { DeleteAccountDialog } from "./DeleteAccountDialog";
+import { CloseIcon } from "../../components/ui/icons";
 
 type Props = { onClose: () => void };
 
@@ -16,7 +17,7 @@ export function LegalDialog({ onClose }: Props) {
     <ModalFrame label="Yasal bilgiler" onClose={onClose}>
       <div className="dialog__header">
         <strong>Yasal bilgiler</strong>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus>✕</button>
+        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus><CloseIcon /></button>
       </div>
       <button type="button" className="btn btn--danger btn--wide" onClick={() => setIsDeleteOpen(true)}>Hesabı kalıcı olarak sil</button>
       <p className="muted">Unutulma hakkını kullanmak istersen: hesabın ve tüm içeriklerin silinir.</p>

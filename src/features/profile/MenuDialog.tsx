@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ModalFrame } from "../../components/ui/ModalFrame";
 import { ReportsMenuButton } from "../moderation/ReportsMenuButton";
 import { LegalDialog } from "./LegalDialog";
+import { CloseIcon } from "../../components/ui/icons";
 
 type Props = { onOpenBlockedUsers: () => void; onOpenChangePassword: () => void; onOpenReports: () => void; onSignOut: () => void; onClose: () => void };
 
@@ -15,7 +16,7 @@ export function MenuDialog({ onOpenBlockedUsers, onOpenChangePassword, onOpenRep
     <ModalFrame label="Menü" onClose={onClose}>
       <div className="dialog__header">
         <strong>Menü</strong>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus>✕</button>
+        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus><CloseIcon /></button>
       </div>
       <button type="button" className="btn btn--wide" onClick={onOpenBlockedUsers}>Engellediklerim</button>
       <button type="button" className="btn btn--wide" onClick={onOpenChangePassword}>Şifreyi değiştir</button>

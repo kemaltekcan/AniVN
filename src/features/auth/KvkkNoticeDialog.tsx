@@ -1,5 +1,6 @@
 import { ModalFrame } from "../../components/ui/ModalFrame";
 import { LEGAL_SECTIONS } from "../../domain/legal";
+import { CloseIcon } from "../../components/ui/icons";
 
 type Props = { onClose: () => void };
 
@@ -12,7 +13,7 @@ export function KvkkNoticeDialog({ onClose }: Props) {
     <ModalFrame label={KVKK_SECTION.title} onClose={onClose}>
       <div className="dialog__header">
         <strong>{KVKK_SECTION.title}</strong>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus>✕</button>
+        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat" autoFocus><CloseIcon /></button>
       </div>
       <div className="legal">
         {KVKK_SECTION.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

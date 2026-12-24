@@ -6,6 +6,7 @@ import { useAppState } from "../../state/useAppState";
 import { AvatarPicker } from "./AvatarPicker";
 import type { AvatarChoice } from "./AvatarPicker";
 import { removeAvatarFile, uploadAvatar } from "./avatarService";
+import { ArrowLeftIcon } from "../../components/ui/icons";
 
 type Props = {
   profile: Profile;
@@ -66,7 +67,7 @@ export function EditProfileForm({ profile, onSave, onCancel }: Props) {
   return (
     <form onSubmit={handleSubmit}>
       <div className="screen-header">
-        <button type="button" className="round-button" onClick={onCancel} aria-label="Geri">←</button>
+        <button type="button" className="round-button" onClick={onCancel} aria-label="Geri"><ArrowLeftIcon /></button>
         <strong>Profili düzenle</strong>
         <span className="screen-header__spacer" />
       </div>

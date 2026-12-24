@@ -5,6 +5,7 @@ import { profileTitle } from "../../domain/profile";
 import { FIRST_MESSAGE_MAX_LENGTH } from "../../domain/rules";
 import type { PersonSummary } from "../../domain/types";
 import { startMessageRequest } from "./messagesService";
+import { CloseIcon } from "../../components/ui/icons";
 
 type Props = {
   recipient: PersonSummary;
@@ -36,7 +37,7 @@ export function NewMessageDialog({ recipient, onClose, onStarted }: Props) {
     <ModalFrame label="Mesaj isteği gönder" onClose={onClose}>
       <div className="dialog__header">
         <strong>{title} kişisine mesaj</strong>
-        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat">✕</button>
+        <button type="button" className="icon-button" onClick={onClose} aria-label="Kapat"><CloseIcon /></button>
       </div>
       <p className="muted">İlk mesajın bir mesaj isteği olarak gider. {title} kabul edene kadar yeni mesaj yazamazsın. İlk mesaj en fazla {FIRST_MESSAGE_MAX_LENGTH} karakter olabilir, kısa bir selam yeterli.</p>
       <textarea value={text} maxLength={FIRST_MESSAGE_MAX_LENGTH} onChange={(e) => setText(e.target.value)} placeholder="Mesaj yaz" aria-label="İlk mesaj" autoFocus />

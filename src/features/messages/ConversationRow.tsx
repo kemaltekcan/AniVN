@@ -1,5 +1,5 @@
 import { Avatar } from "../../components/ui/Avatar";
-import { excerpt, formatUnreadCount, timeAgo } from "../../domain/format";
+import { excerpt, formatTimestamp, formatUnreadCount } from "../../domain/format";
 import { isOutgoingRequest } from "../../domain/messages";
 import { profileTitle } from "../../domain/profile";
 import type { ConversationSummary } from "../../domain/types";
@@ -24,7 +24,7 @@ export function ConversationRow({ conversation, userId, onSelect }: Props) {
       <div className="conversation-row__text">
         <div className="conversation-row__top">
           <strong>{title}</strong>
-          <span className="muted">{timeAgo(lastMessage.createdAt)}</span>
+          <span className="muted">{formatTimestamp(lastMessage.createdAt)}</span>
         </div>
         <div className="conversation-row__preview muted">{ownMessagePrefix}{excerpt(lastMessage.text, PREVIEW_LENGTH)}</div>
         {isOutgoingRequest(conversation, userId) && <div className="muted">İstek gönderildi, yanıt bekleniyor.</div>}
