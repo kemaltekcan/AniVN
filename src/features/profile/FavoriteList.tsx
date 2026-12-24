@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { FilterIcon, PencilIcon } from "../../components/ui/icons";
-import { WorkSummary } from "../../components/WorkSummary";
+import { FilterIcon } from "../../components/ui/icons";
 import { FAVORITE_SORTS, FAVORITE_SORT_LABELS, WORK_TYPES, WORK_TYPE_LABELS, favoriteEntries } from "../../domain/library";
 import type { FavoriteSort } from "../../domain/library";
 import type { LibraryEntry, WorkType } from "../../domain/types";
+import { FavoriteTile } from "./FavoriteTile";
 
 type Props = {
   entries: LibraryEntry[]; // kişinin tüm listesi
@@ -54,12 +54,11 @@ export function FavoriteList({ entries, emptyMessage, onEditReview }: Props) {
       )}
 
       {shownEntries.length === 0 && <p className="muted">Bu türde henüz eser yok.</p>}
-      {shownEntries.map((entry) => (
-        <article key={entry.id} className="card panel-row">
-          <WorkSummary work={entry.work} stars={entry.stars} isPinned={entry.pinned} />
-          {onEditReview && <button type="button" className="icon-button" onClick={() => onEditReview(entry.id)} aria-label={`${entry.work.title} için inceleme yaz`}><PencilIcon /></button>}
-        </article>
-      ))}
+      <div className="favorite-grid">
+        {shownEntries.map((entry) => (
+          <FavoriteTile key={entry.id} entry={entry} onOpen={onEditReview && (() => onEditReview(entry.id))} />
+        ))}
+      </div>
     </>
   );
 }

@@ -67,3 +67,12 @@
 .showcase-picker__item { position: relative; min-width: 0; padding: 3px; border: 2px solid transparent; border-radius: 12px; background: none; color: inherit; font: inherit; }
 .showcase-picker__item[aria-pressed="true"] { border-color: var(--accent); }
 .showcase-picker__order { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+
+/* Favoriler ızgarası */
+.favorite-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 6px; margin-top: 12px; }
+.favorite-tile { display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; }
+.favorite-tile__cover { position: relative; display: block; }
+.favorite-tile .work-cover { width: 100%; height: auto; aspect-ratio: 2 / 3; border-radius: 8px; font-size: 1.1rem; }
+.favorite-tile__pin { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+.favorite-tile__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; margin-top: 4px; font-size: 0.72rem; line-height: 1.25; }
+.favorite-tile__rating { font-size: 0.72rem; }
