@@ -98,7 +98,7 @@ export function ProfileScreen() {
       )}
       <Bio text={state.profile.bio} />
 
-      <Showcase entries={entries} action={<button type="button" className="link-button" onClick={() => setIsShowcaseOpen(true)}>Düzenle</button>} />
+      <Showcase entries={entries} action={<button type="button" className="btn btn--gray btn--small" onClick={() => setIsShowcaseOpen(true)}>Düzenle</button>} />
 
       <ProfileTabs
         activeTab={activeTab}
