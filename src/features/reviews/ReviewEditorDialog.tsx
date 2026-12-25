@@ -39,7 +39,7 @@ export function ReviewEditorDialog({ entry, onSave, onCancel, children }: Props)
     <ModalFrame label={`${entry.work.title} incelemesi`} onClose={onCancel}>
       <WorkSummary work={entry.work} stars={stars} isPinned={entry.pinned} />
       <StarRating value={stars} onChange={setStars} />
-      <textarea value={text} maxLength={MAX_REVIEW_LENGTH} onChange={(e) => setText(e.target.value)} placeholder="İncelemeni yaz" aria-label="İnceleme metni" autoFocus={!children} />
+      <textarea value={text} maxLength={MAX_REVIEW_LENGTH} onChange={(e) => setText(e.target.value)} placeholder="İncelemeni yaz" aria-label="İnceleme metni" />
       <p className="muted">Yazdığın inceleme profilinde ve Keşfet’te paylaşılır. İncelemeyi ya da puanı değiştirirsen Keşfet’te yeniden en üste çıkar. En fazla {MAX_REVIEW_LENGTH} karakter.</p>
       {error && <p role="alert" className="error">{error}</p>}
       {children}
