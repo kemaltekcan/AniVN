@@ -14,12 +14,13 @@ import type { PreparedPostImage } from "./preparePostImage";
 type Props = {
   onSubmit: (text: string, image: PreparedPostImage | null, workId: string | null) => Promise<AddPostOutcome>;
   onRemoveImage: (post: Post) => Promise<string | null>; // hata mesajı ya da null
+  autoFocus?: boolean; // Keşfet: kutuya dokunarak açıldığında yazmaya hazır olsun
 };
 
 /** Seçilmiş ama henüz paylaşılmamış görsel; önizleme için bellek adresi tutulur. */
 type PendingImage = { prepared: PreparedPostImage; previewUrl: string };
 
-export function PostComposer({ onSubmit, onRemoveImage }: Props) {
+export function PostComposer({ onSubmit, onRemoveImage, autoFocus }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [text, setText] = useState("");
   const [pendingImage, setPendingImage] = useState<PendingImage | null>(null);
@@ -84,7 +85,7 @@ export function PostComposer({ onSubmit, onRemoveImage }: Props) {
 
   return (
     <div className="card">
-      <textarea value={text} maxLength={MAX_POST_LENGTH} onChange={(e) => setText(e.target.value)} placeholder="Ne düşünüyorsun?" aria-label="Gönderi metni" />
+      <textarea value={text} maxLength={MAX_POST_LENGTH} onChange={(e) => setText(e.target.value)} placeholder="Ne düşünüyorsun?" aria-label="Gönderi metni" autoFocus={autoFocus} />
       {pendingImage && (
         <div className="composer-image">
           <img src={pendingImage.previewUrl} alt="Seçilen görselin önizlemesi" />

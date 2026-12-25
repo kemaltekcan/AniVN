@@ -9,6 +9,7 @@ import { NotificationsScreen } from "../notifications/NotificationsScreen";
 import { useUnreadNotificationCount } from "../notifications/useUnreadNotificationCount";
 import { PostCard } from "../posts/PostCard";
 import { WorkPickerDialog } from "../works/WorkPickerDialog";
+import { FeedComposer } from "./FeedComposer";
 import { FeedFilterBar } from "./FeedFilterBar";
 import { FeedReviewCard } from "./FeedReviewCard";
 import { useFeed } from "./useFeed";
@@ -40,6 +41,7 @@ export function FeedScreen() {
         </button>
       </div>
 
+      <FeedComposer onPosted={reload} />
       <FeedFilterBar
         hasWork={selectedWork !== null}
         range={range}
