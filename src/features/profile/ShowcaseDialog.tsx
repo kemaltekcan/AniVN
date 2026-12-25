@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { ModalFrame } from "../../components/ui/ModalFrame";
 import { WorkCover } from "../../components/ui/WorkCover";
-import { SHOWCASE_SIZE, toggleShowcaseSelection } from "../../domain/showcase";
+import { SHOWCASE_SIZE, searchByTitle, toggleShowcaseSelection } from "../../domain/showcase";
 import type { LibraryEntry } from "../../domain/types";
+import { ShowcaseSlots } from "./ShowcaseSlots";
 
 type Props = {
   entries: LibraryEntry[];
@@ -18,6 +19,8 @@ export function ShowcaseDialog({ entries, onSave, onClose }: Props) {
       .sort((a, b) => Number(a.showcaseSlot) - Number(b.showcaseSlot))
       .map((entry) => entry.id),
   );
+  const [query, setQuery] = useState("");
+  const shownEntries = searchByTitle(entries, query);
   const [error, setError] = useState<string | null>(null);
   const [isBusy, setIsBusy] = useState(false);
 
@@ -33,8 +36,11 @@ export function ShowcaseDialog({ entries, onSave, onClose }: Props) {
     <ModalFrame label="Vitrini düzenle" onClose={onClose}>
       <strong>Vitrini düzenle</strong>
       <p className="muted">En fazla {SHOWCASE_SIZE} eser seç. Hiç seçmezsen ilk eklediklerin görünür.</p>
+      <ShowcaseSlots entries={entries} selectedIds={selectedIds} onRemove={(id) => setSelectedIds(toggleShowcaseSelection(selectedIds, id))} />
+      <input type="search" className="showcase-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Listende ara" aria-label="Listende ara" />
+      {shownEntries.length === 0 && <p className="muted">Listende böyle bir eser yok.</p>}
       <div className="showcase-picker">
-        {entries.map((entry) => {
+        {shownEntries.map((entry) => {
           const order = selectedIds.indexOf(entry.id) + 1;
           return (
             <button key={entry.id} type="button" className="showcase-picker__item" aria-pressed={order > 0} onClick={() => setSelectedIds(toggleShowcaseSelection(selectedIds, entry.id))}>

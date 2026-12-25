@@ -63,7 +63,7 @@
 .showcase__grid .work-cover, .showcase-picker .work-cover { width: 100%; height: auto; aspect-ratio: 2 / 3; border-radius: 10px; font-size: 1.4rem; }
 .showcase__title { display: block; overflow: hidden; margin-top: 4px; font-size: 0.78rem; white-space: nowrap; text-overflow: ellipsis; }
 .showcase__rating { display: block; }
-.showcase-picker { max-height: 50vh; overflow-y: auto; }
+.showcase-picker { max-height: 38vh; overflow-y: auto; }
 .showcase-picker__item { position: relative; min-width: 0; padding: 3px; border: 2px solid transparent; border-radius: 12px; background: none; color: inherit; font: inherit; }
 .showcase-picker__item[aria-pressed="true"] { border-color: var(--accent); }
 .showcase-picker__order { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; }
@@ -76,3 +76,12 @@
 .favorite-tile__pin { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
 .favorite-tile__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; margin-top: 4px; font-size: 0.72rem; line-height: 1.25; }
 .favorite-tile__rating { font-size: 0.72rem; }
+
+/* Vitrin penceresi: seçilen yuvalar ve arama */
+.showcase-slots { display: flex; justify-content: center; gap: 10px; margin: 8px 0; }
+.showcase-slots__item, .showcase-slots__empty { position: relative; width: 64px; aspect-ratio: 2 / 3; border-radius: 10px; }
+.showcase-slots__item { padding: 0; border: 0; background: none; }
+.showcase-slots__item .work-cover { width: 100%; height: 100%; border-radius: 10px; }
+.showcase-slots__item .showcase-picker__order { top: -6px; right: -6px; width: 22px; height: 22px; }
+.showcase-slots__empty { display: grid; place-items: center; box-sizing: border-box; border: 2px dashed var(--accent); opacity: 0.5; }
+.showcase-search { box-sizing: border-box; width: 100%; margin-bottom: 8px; }

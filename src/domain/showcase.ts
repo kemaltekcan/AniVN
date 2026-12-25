@@ -15,3 +15,9 @@ export function toggleShowcaseSelection(selectedIds: string[], entryId: string):
   if (selectedIds.includes(entryId)) return selectedIds.filter((id) => id !== entryId);
   return selectedIds.length < SHOWCASE_SIZE ? [...selectedIds, entryId] : selectedIds;
 }
+
+/** Vitrin penceresindeki arama: ada göre, büyük/küçük harf fark etmez. Boş arama hepsini döndürür. */
+export function searchByTitle(entries: LibraryEntry[], query: string): LibraryEntry[] {
+  const term = query.trim().toLowerCase();
+  return entries.filter((entry) => entry.work.title.toLowerCase().includes(term));
+}
